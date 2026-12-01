@@ -1,0 +1,19 @@
+{
+  "point": "Record Goods Receipt",
+  "test_lines": 28871,
+  "test_orders": 9705,
+  "sum_n_squared": 434507,
+  "min_possible_sum_n_squared": 85887.13456980938,
+  "a_one_sided": 0.0008333333333333334,
+  "slack_per_bound": 0.042987979687875905,
+  "oracle_sequence": 0.9252883516331266,
+  "oracle_set": 0.9244224308129265,
+  "acc_sequence": 0.9071732880745385,
+  "acc_set": 0.8829275051089328,
+  "recon_error": 0.08562225070139587,
+  "lower_end": 0.0,
+  "upper_end_interval_only": 0.12833680589994567,
+  "recon_ub": 0.12861023038927177,
+  "upper_end": 0.12833680589994567,
+  "decision": "inconclusive"
+}

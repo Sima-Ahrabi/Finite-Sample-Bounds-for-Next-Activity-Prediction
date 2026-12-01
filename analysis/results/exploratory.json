@@ -1,0 +1,266 @@
+{
+  "ceiling": [
+    {
+      "log": "BPI12",
+      "point": "O_SELECTED_COMPLETE",
+      "upper_end": 0.0138870453350998,
+      "ceiling_only": 0.01388704533509999,
+      "decision": "gain ruled out"
+    },
+    {
+      "log": "BPI12",
+      "point": "W_Nabellen offertes_COMPLETE",
+      "upper_end": 0.0173181011865893,
+      "ceiling_only": 0.017556125623936825,
+      "decision": "gain ruled out"
+    },
+    {
+      "log": "BPI15",
+      "point": "01_HOOFD_200_complete",
+      "upper_end": 0.747239408645026,
+      "ceiling_only": 0.7756929198561839,
+      "decision": "inconclusive"
+    },
+    {
+      "log": "BPI15",
+      "point": "09_AH_I_010_complete",
+      "upper_end": 0.7698321493067682,
+      "ceiling_only": 0.7704465576601343,
+      "decision": "inconclusive"
+    },
+    {
+      "log": "BPI17",
+      "point": "W_Validate application_ate_abort",
+      "upper_end": 0.1807106905328424,
+      "ceiling_only": 0.18337993737409009,
+      "decision": "inconclusive"
+    },
+    {
+      "log": "BPI17",
+      "point": "O_Refused_complete",
+      "upper_end": 0.5826368018200672,
+      "ceiling_only": 0.5826368018200672,
+      "decision": "inconclusive"
+    },
+    {
+      "log": "BPI19",
+      "point": "Record Goods Receipt",
+      "upper_end": 0.0434952575882289,
+      "ceiling_only": 0.1134269645662459,
+      "decision": "gain ruled out"
+    },
+    {
+      "log": "BPI19",
+      "point": "Vendor creates debit memo",
+      "upper_end": 0.3019749077395156,
+      "ceiling_only": 0.37252629163028383,
+      "decision": "inconclusive"
+    },
+    {
+      "log": "BPI20TravelPermitData",
+      "point": "Declaration APPROVED by ADMINISTRATION",
+      "upper_end": 0.092307251881308,
+      "ceiling_only": 0.13511199788544326,
+      "decision": "inconclusive"
+    },
+    {
+      "log": "BPI20TravelPermitData",
+      "point": "Payment Handled",
+      "upper_end": 0.0791035482084554,
+      "ceiling_only": 0.08495839029143604,
+      "decision": "inconclusive"
+    }
+  ],
+  "bpi19_per_order": [
+    {
+      "point": "Record Goods Receipt",
+      "test_lines": 28871,
+      "orders": 9705,
+      "train_examples_after_removal": 120775,
+      "n": 9705,
+      "lower_end": 0.0,
+      "upper_end": 0.04767530740792314,
+      "upper_end_interval_only": 0.04767530740792314,
+      "recon_ub": 0.08723934825325619,
+      "ceiling_only": 0.15300946481736277,
+      "acc_set": 0.8584234930448222,
+      "acc_seq": 0.8676970633693972,
+      "sens_upper_median": 0.04776329368944349,
+      "sens_upper_min": 0.04625579640930799,
+      "sens_upper_max": 0.048833693726218375,
+      "sens_share_below_margin": 1.0
+    },
+    {
+      "point": "Vendor creates debit memo",
+      "test_lines": 523,
+      "orders": 293,
+      "train_examples_after_removal": 2394,
+      "n": 293,
+      "lower_end": 0.0,
+      "upper_end": 0.3812002688537347,
+      "upper_end_interval_only": 0.3812002688537347,
+      "recon_ub": 0.600971856239918,
+      "ceiling_only": 0.46473662691293616,
+      "acc_set": 0.6279863481228669,
+      "acc_seq": 0.6484641638225256,
+      "sens_upper_median": 0.3803898369961165,
+      "sens_upper_min": 0.36987306249834373,
+      "sens_upper_max": 0.3927100579277091,
+      "sens_share_below_margin": 0.0
+    }
+  ],
+  "explanations": [
+    {
+      "log": "BPI12",
+      "point": "O_SELECTED_COMPLETE",
+      "activity": "A_FINALIZED_COMPLETE",
+      "if_present": "O_CREATED_COMPLETE",
+      "if_absent": "A_FINALIZED_COMPLETE",
+      "train_acc": 0.9996480112636396,
+      "test_correct": 507,
+      "test_n": 507
+    },
+    {
+      "log": "BPI12",
+      "point": "W_Nabellen offertes_COMPLETE",
+      "activity": "O_SENT_BACK_COMPLETE",
+      "if_present": "W_Valideren aanvraag_START",
+      "if_absent": "W_Nabellen offertes_START",
+      "train_acc": 0.9680277349768875,
+      "test_correct": 721,
+      "test_n": 752
+    },
+    {
+      "log": "BPI19",
+      "point": "Record Goods Receipt",
+      "activity": "Vendor creates invoice",
+      "if_present": "Record Invoice Receipt",
+      "if_absent": "Vendor creates invoice",
+      "train_acc": 0.8392492696786586,
+      "test_correct": 25313,
+      "test_n": 28871
+    }
+  ],
+  "fitted_gaps": [
+    {
+      "log": "BPI12",
+      "point": "O_SELECTED_COMPLETE",
+      "units": 507,
+      "gap_vs_set": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.0,
+      "ci2_lo": 0.0,
+      "ci2_hi": 0.0
+    },
+    {
+      "log": "BPI12",
+      "point": "W_Nabellen offertes_COMPLETE",
+      "units": 752,
+      "gap_vs_set": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.0,
+      "ci2_lo": 0.0,
+      "ci2_hi": 0.0
+    },
+    {
+      "log": "BPI15",
+      "point": "01_HOOFD_200_complete",
+      "units": 660,
+      "gap_vs_set": 0.3424242424242424,
+      "ci_lo": 0.3,
+      "ci_hi": 0.38484848484848483,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.3424242424242424,
+      "ci2_lo": 0.29848484848484846,
+      "ci2_hi": 0.38333333333333336
+    },
+    {
+      "log": "BPI15",
+      "point": "09_AH_I_010_complete",
+      "units": 665,
+      "gap_vs_set": 0.6541353383458647,
+      "ci_lo": 0.6180451127819548,
+      "ci_hi": 0.6887218045112782,
+      "set_side_chosen_on_dev": "length_only",
+      "gap_vs_set_or_length": 0.22556390977443608,
+      "ci2_lo": 0.19244360902255642,
+      "ci2_hi": 0.26015037593984963
+    },
+    {
+      "log": "BPI17",
+      "point": "W_Validate application_ate_abort",
+      "units": 3804,
+      "gap_vs_set": 0.10988433228180862,
+      "ci_lo": 0.0990996319663512,
+      "ci_hi": 0.12092534174553102,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.10988433228180862,
+      "ci2_lo": 0.09884332281808622,
+      "ci2_hi": 0.12092534174553102
+    },
+    {
+      "log": "BPI17",
+      "point": "O_Refused_complete",
+      "units": 844,
+      "gap_vs_set": 0.33649289099526064,
+      "ci_lo": 0.30450236966824645,
+      "ci_hi": 0.3696682464454976,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.33649289099526064,
+      "ci2_lo": 0.3044727488151659,
+      "ci2_hi": 0.37203791469194314
+    },
+    {
+      "log": "BPI19",
+      "point": "Record Goods Receipt",
+      "units": 9705,
+      "gap_vs_set": 0.024315056631221642,
+      "ci_lo": 0.013176474890764523,
+      "ci_hi": 0.04042321450648797,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.024315056631221642,
+      "ci2_lo": 0.013435342509416583,
+      "ci2_hi": 0.04045006386895868
+    },
+    {
+      "log": "BPI19",
+      "point": "Vendor creates debit memo",
+      "units": 293,
+      "gap_vs_set": 0.021032504780114723,
+      "ci_lo": -0.06890330744947204,
+      "ci_hi": 0.10674207285377264,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.021032504780114723,
+      "ci2_lo": -0.06862613801293047,
+      "ci2_hi": 0.10857854181687081
+    },
+    {
+      "log": "BPI20TravelPermitData",
+      "point": "Declaration APPROVED by ADMINISTRATION",
+      "units": 1254,
+      "gap_vs_set": -0.028708133971291867,
+      "ci_lo": -0.04066985645933014,
+      "ci_hi": -0.01674641148325359,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": -0.028708133971291867,
+      "ci2_lo": -0.04226475279106858,
+      "ci2_hi": -0.01594896331738437
+    },
+    {
+      "log": "BPI20TravelPermitData",
+      "point": "Payment Handled",
+      "units": 1401,
+      "gap_vs_set": 0.011420413990007138,
+      "ci_lo": 0.0021413276231263384,
+      "ci_hi": 0.02069950035688794,
+      "set_side_chosen_on_dev": "set_cur_len",
+      "gap_vs_set_or_length": 0.011420413990007138,
+      "ci2_lo": 0.0028372591006423993,
+      "ci2_hi": 0.02069950035688794
+    }
+  ]
+}

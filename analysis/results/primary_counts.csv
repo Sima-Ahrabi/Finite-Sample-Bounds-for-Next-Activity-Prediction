@@ -1,0 +1,11 @@
+log,point,learner,n,oracle_sequence_correct,oracle_set_correct,sequence_rule_correct,set_rule_correct,reconstruction_errors_frozen_map
+BPI12,O_SELECTED_COMPLETE,vlmc,507,507,507,507,507,27
+BPI12,W_Nabellen offertes_COMPLETE,prefix_majority,752,749,749,749,749,390
+BPI15,01_HOOFD_200_complete,prefix_majority,660,626,597,409,183,622
+BPI15,09_AH_I_010_complete,prefix_majority,665,661,658,623,188,632
+BPI17,W_Validate application_ate_abort,prefix_majority,3804,3782,3765,3599,3181,2598
+BPI17,O_Refused_complete,prefix_majority,844,844,826,682,398,667
+BPI19,Record Goods Receipt,prefix_majority,28871,26714,26689,26467,25765,2471
+BPI19,Vendor creates debit memo,prefix_majority,523,466,451,374,363,233
+BPI20TravelPermitData,Declaration APPROVED by ADMINISTRATION,prefix_majority,1254,1176,1167,1086,1122,388
+BPI20TravelPermitData,Payment Handled,prefix_majority,1401,1382,1375,1330,1314,440

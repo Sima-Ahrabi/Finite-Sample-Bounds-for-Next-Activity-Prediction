@@ -1,0 +1,5 @@
+log,cases_before_duration_filter,max_days,quantile,end_of_recording,cases,events,infeasible,units_assigned_to_testing,devfit_units,devval_units,seconds,eligible_screening_candidates,family_G_candidates,family_R_candidates,selected_steps,confirmed_decisions,selection_status
+BPI13i,6017.0,35.76373148148138,0.95,2012-05-22 23:22:25+00:00,164.0,2772.0,,1528,143.0,21.0,0.5,0,0,0,0,0,no step selected
+BPI18,34943.0,973.4433992890739,0.994,2018-01-19 12:03:02+00:00,11543.0,669140.0,,3205,10405.0,1136.0,22.7,15,1,0,1,1,selected
+RTFM,66849.0,1045.0,0.955,2013-06-13 22:00:00+00:00,57059.0,291139.0,,30168,51278.0,5781.0,5.2,8,0,0,0,0,no step selected
+Sepsis,,,,,,,fewer than 300 units assigned to testing,204,,,0.0,0,0,0,0,0,log infeasible

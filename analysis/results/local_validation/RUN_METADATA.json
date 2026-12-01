@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "registered": false,
+    "original_plan_sha256": "bc360a0eab5337508a231ac12054b482ace9a80bc289107bf68abb2a9cfdc31b",
+    "local_files_sha256": {
+      "run_local_validation.py": "f6ea78f69340a9401a5083cd3556755bc2354fa6000a91f7779fda9d03c5d57e",
+      "local_evidence.py": "5d79fa7da99a227bc5c60709d1eb301c4fa46d9425dbb50b96476579921a8b6e",
+      "LOCAL_PROTOCOL.md": "9ad68c3f1be6e137528441a49b23a0200a4fd987f1f7caecb48c010eea84280b",
+      "tests/test_local_resume.py": "11c0ae7f63026bc879c4879b0fbbbb9ff6552e7d66209046b3060ddcf6cc91c6",
+      "results/sim_final_runs.csv": "42dd80ab7a636bcf1d814b31b6905eaa6e1051d6c2c5767632cf08cab5d7ddf5",
+      "results/exploratory_naive_wald_comparison_runs.csv": "ddd45374e9182301a16b73b869ee6416ad4ca2f62756942458123d5a4502ec69",
+      "results/primary_counts.csv": "635a90a9391169b606bb03991d347c4f741389a4965b53030fe997c2316be5b5"
+    },
+    "environment": {
+      "python": "3.13.5",
+      "implementation": "CPython",
+      "platform": "Windows",
+      "machine": "AMD64",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0"
+    }
+  },
+  "started": {
+    "registered": false,
+    "utc": "2026-11-30T14:57:28.766512+00:00"
+  },
+  "interpretation": "unregistered held-out validation; not prospectively registered"
+}

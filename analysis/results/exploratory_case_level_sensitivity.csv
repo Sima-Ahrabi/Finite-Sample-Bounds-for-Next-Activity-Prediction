@@ -1,0 +1,4 @@
+log,step,order,unit,held_out_applicants_with_retained_case,max_retained_cases_per_applicant,n,seq_rule_correct,set_rule_correct,oracle_seq_correct,oracle_set_correct,recon_errors,history_mismatches,lower_end,upper_end,decision,same_as_applicant_level
+BPI18,revoke decision_complete,file,case,2889,1,1180,1146,908,1180,988,1056,871,0.09000102444291413,0.26536180631399064,supported,True
+BPI18,revoke decision_complete,1,case,2889,1,1180,1148,908,1180,988,1176,969,0.09206490082793684,0.26536180631399064,supported,True
+BPI18,revoke decision_complete,2,case,2889,1,1180,1147,908,1180,988,1176,973,0.0910314478587565,0.26536180631399064,supported,True

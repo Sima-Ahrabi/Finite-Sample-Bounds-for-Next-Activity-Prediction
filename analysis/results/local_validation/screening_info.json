@@ -1,0 +1,51 @@
+[
+  {
+    "log": "BPI13i",
+    "cases_before_duration_filter": 6017,
+    "max_days": 35.76373148148138,
+    "quantile": 0.95,
+    "end_of_recording": "2012-05-22 23:22:25+00:00",
+    "cases": 164,
+    "events": 2772,
+    "infeasible": null,
+    "units_assigned_to_testing": 1528,
+    "devfit_units": 143,
+    "devval_units": 21,
+    "seconds": 0.5
+  },
+  {
+    "log": "BPI18",
+    "cases_before_duration_filter": 34943,
+    "max_days": 973.4433992890739,
+    "quantile": 0.994,
+    "end_of_recording": "2018-01-19 12:03:02+00:00",
+    "cases": 11543,
+    "events": 669140,
+    "infeasible": null,
+    "units_assigned_to_testing": 3205,
+    "devfit_units": 10405,
+    "devval_units": 1136,
+    "seconds": 22.7
+  },
+  {
+    "log": "RTFM",
+    "cases_before_duration_filter": 66849,
+    "max_days": 1045.0,
+    "quantile": 0.955,
+    "end_of_recording": "2013-06-13 22:00:00+00:00",
+    "cases": 57059,
+    "events": 291139,
+    "infeasible": null,
+    "units_assigned_to_testing": 30168,
+    "devfit_units": 51278,
+    "devval_units": 5781,
+    "seconds": 5.2
+  },
+  {
+    "log": "Sepsis",
+    "units_assigned_to_testing": 204,
+    "max_days": null,
+    "infeasible": "fewer than 300 units assigned to testing",
+    "seconds": 0.0
+  }
+]

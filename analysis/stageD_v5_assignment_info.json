@@ -1,0 +1,30 @@
+{
+  "file": "stageD_v5_assignment.csv.gz",
+  "seed": "278011957526009054524234921428139417915",
+  "created_utc": "2026-11-30T11:33:34.772369+00:00",
+  "test_share": 0.2,
+  "val_share_of_rest": 0.1,
+  "units": {
+    "BPI13i": {
+      "devfit": 5453,
+      "devval": 573,
+      "test": 1528
+    },
+    "BPI18": {
+      "devfit": 11476,
+      "devval": 1257,
+      "test": 3205
+    },
+    "RTFM": {
+      "devfit": 108159,
+      "devval": 12043,
+      "test": 30168
+    },
+    "Sepsis": {
+      "devfit": 770,
+      "devval": 76,
+      "test": 204
+    }
+  },
+  "content_sha256": "2c47d86cdb1d643742ac1d8262d1a086bbce50c55f8521b81fe368dd8f54b202"
+}
