@@ -42,7 +42,7 @@ def check(name, expected, got, digits=None):
 pts = lambda x: 100 * x
 
 # ---------------------------------------------------------------- published tables
-TABLE4 = {('A', 2): ('20/20/20/20', '0/0/0/0', 0.3, 27.4, 0.0),
+TABLE_6 = {('A', 2): ('20/20/20/20', '0/0/0/0', 0.3, 27.4, 0.0),
  ('A', 3): ('0/0/11/20', '0/0/0/0', 5.0, 25.9, 6.3),
  ('A', 4): ('0/0/0/8', '0/0/0/0', 9.4, 31.2, 18.6),
  ('A', 5): ('0/0/0/0', '0/0/0/0', 12.9, 30.3, 28.7),
@@ -57,7 +57,7 @@ TABLE4 = {('A', 2): ('20/20/20/20', '0/0/0/0', 0.3, 27.4, 0.0),
  ('C', 5): ('0/0/16/20', '0/0/0/0', 4.7, 31.9, 74.0),
  ('C', 6): ('0/0/0/0', '0/0/0/0', 12.2, 25.3, 87.2)}
 
-TABLE5 = [('O_SELECTED_COMPLETE', 507, 73.4, 100.0, 100.0, 1.39, 3.16, 9.2, 1.39, 'ruled out'),
+TABLE_7 = [('O_SELECTED_COMPLETE', 507, 73.4, 100.0, 100.0, 1.39, 3.16, 9.2, 1.39, 'ruled out'),
  ('W_Nabellen offertes_COMPLETE', 752, 85.1, 99.6, 99.6, 1.76, 44.81, 57.62, 1.73, 'ruled out'),
  ('01_HOOFD_200_complete', 660, 26.5, 27.7, 62.0, 77.57, 47.27, 96.7, 74.72, 'inconclusive'),
  ('09_AH_I_010_complete', 665, 71.1, 28.3, 93.7, 77.04, 44.51, 97.29, 76.98, 'inconclusive'),
@@ -107,7 +107,7 @@ TABLE_S6 = [('BPI18', 'remove document_complete', 406, 64.0, 51.7, 0.0, 37.73, 3
 
 
 def simulation():
-    print("\n== Simulations (main Section 6.1, Tables 4 and 9, Fig. 3; Supplementary Table S7)")
+    print("\n== Simulations (main Sections 6.1 and 6.1.1, Tables 6 and 11, Figs. 3 and 4; Section S4.3, Table S7, Fig. S1)")
     s = pd.read_csv(R / "sim_final_runs.csv")
     h = pd.read_csv(R / "sim_history_only_runs.csv")
     keys = ["process", "t", "n_cases", "rep"]
@@ -140,15 +140,15 @@ def simulation():
     check("interval rule-outs not given by U0, R or H", 115, int((ro & ~(u0 | rr | hh)).sum()))
     check("H rule-outs missed by the interval", 4, int((hh & ~ro).sum()))
     check("rule-outs by min(V,H)", 599, int((v | hh).sum()))
-    for (p, t), (ro_s, sg_s, u10, u010, h10) in TABLE4.items():
+    for (p, t), (ro_s, sg_s, u10, u010, h10) in TABLE_6.items():
         g = s[(s.process == p) & (s.t == t)]
         by = lambda m: "/".join(str(int(m[g.n_cases == n].sum())) for n in (1000, 3000, 10000, 30000))
-        check(f"Table 4 {p} t={t} ruled out", ro_s, by(g.decision == "gain ruled out"))
-        check(f"Table 4 {p} t={t} supported", sg_s, by(g.decision == "meaningful gain"))
+        check(f"Table 6 {p} t={t} ruled out", ro_s, by(g.decision == "gain ruled out"))
+        check(f"Table 6 {p} t={t} supported", sg_s, by(g.decision == "meaningful gain"))
         k = g[g.n_cases == 10000]
-        check(f"Table 4 {p} t={t} mean U (10k)", u10, pts(k.upper_end.mean()), 1)
-        check(f"Table 4 {p} t={t} mean U0 (10k)", u010, pts(k.ceiling_only.mean()), 1)
-        check(f"Table 4 {p} t={t} mean H (10k)", h10, pts(k.history_only.mean()), 1)
+        check(f"Table 6 {p} t={t} mean U (10k)", u10, pts(k.upper_end.mean()), 1)
+        check(f"Table 6 {p} t={t} mean U0 (10k)", u010, pts(k.ceiling_only.mean()), 1)
+        check(f"Table 6 {p} t={t} mean H (10k)", h10, pts(k.history_only.mean()), 1)
     b4 = s[(s.process == "B") & (s.t == 4)]
     for n, lo in zip((1000, 3000, 10000, 30000), (3.0, 7.1, 10.1, 11.4)):
         check(f"B t=4 mean lower end, {n} cases", lo, pts(b4[b4.n_cases == n].lower_end.mean()), 1)
@@ -161,13 +161,13 @@ def simulation():
     check("fitted gap: wrong simplify at C t=6", 80, int(((pe.fitted_gap_outcome == "wrong_simplify") & (pe.process == "C") & (pe.t == 6)).sum()))
     check("fitted gap: wrongly keep (process A)", 106, int(((pe.fitted_gap_outcome == "wrong_keep") & (pe.process == "A")).sum()))
     check("fitted gap: all errors", 186, int((pe.fitted_gap_outcome != "correct").sum()))
-    check("oracle difference: wrongly simplify", 0, int((pe.oracle_difference_outcome == "wrong_simplify").sum()))
-    check("oracle difference: wrongly keep", 34, int((pe.oracle_difference_outcome == "wrong_keep").sum()))
+    check("difference of accuracy limits: wrongly simplify", 0, int((pe.oracle_difference_outcome == "wrong_simplify").sum()))
+    check("difference of accuracy limits: wrongly keep", 34, int((pe.oracle_difference_outcome == "wrong_keep").sum()))
     inc = pe[pe.interval_outcome == "inconclusive"]
     check("errors of either estimate outside inconclusive evaluations", 0,
           int(((pe.interval_outcome != "inconclusive") & ((pe.fitted_gap_outcome != "correct") | (pe.oracle_difference_outcome != "correct"))).sum()))
     check("inconclusive: fitted gap correct", 279, int((inc.fitted_gap_outcome == "correct").sum()))
-    check("inconclusive: oracle difference correct", 431, int((inc.oracle_difference_outcome == "correct").sum()))
+    check("inconclusive: difference of accuracy limits correct", 431, int((inc.oracle_difference_outcome == "correct").sum()))
     w = pd.read_csv(R / "exploratory_naive_wald_comparison_runs.csv")
     check("paired Wald intervals containing the exact gain", 667, int(w.naive_wald_paired_covers_optimal_gain.sum()))
     check("pooled cross-fitted Wald intervals containing the exact gain", 594, int(w.naive_wald_pooled_cf_covers_optimal_gain.sum()))
@@ -176,11 +176,64 @@ def simulation():
         d, g = w[f"{m}_decision"], w.true_gain
         ws, wk = int(((d == "gain ruled out") & (g >= MARGIN)).sum()), int(((d == "meaningful gain") & (g <= MARGIN)).sum())
         inc = int((d == "inconclusive").sum())
-        check(f"Fig. 3 {m}: correct / wrong simplify / wrong keep / inconclusive", exp, (len(w) - ws - wk - inc, ws, wk, inc))
+        check(f"Fig. 4 {m}: correct / wrong simplify / wrong keep / inconclusive", exp, (len(w) - ws - wk - inc, ws, wk, inc))
+
+    # point estimates: an estimate of at least five points claims a gain (main Section 6.1.1, Section S7)
+    at_margin = (pe.oracle_seq_correct - pe.oracle_set_correct) * 20 == pe.n_test
+    check("differences of accuracy limits exactly at the margin", 1, int(at_margin.sum()))
+    row = pe[at_margin].iloc[0]
+    check("that difference: 25 of 500 test examples", (25, 500),
+          (int(row.oracle_seq_correct - row.oracle_set_correct), int(row.n_test)))
+    strict_wrong = ((pe.oracle_difference > MARGIN) & (pe.true_gain <= MARGIN)) | ((pe.oracle_difference <= MARGIN) & (pe.true_gain >= MARGIN))
+    check("difference of accuracy limits: errors with a strict threshold", 33, int(strict_wrong.sum()))
+    check("non-trivial evaluations decided (%)", 35.4, 100 * 255 / 720, 1)
+
+    # Hoeffding bounds at the same target and budget (main Section 6.1.1, Section S4.3)
+    hf = R / "exploratory_hoeffding_comparison.csv"
+    if hf.exists():
+        hc = pd.read_csv(hf)
+        for name, sub, exp in (("all", hc, (408, 40, 672)), ("non-trivial", hc[~hc.trivial], (120, 40, 560))):
+            vc = sub.hoeffding_decision.value_counts()
+            check(f"Hoeffding version, {name}: ruled out / supported / inconclusive", exp,
+                  (int(vc.get("gain ruled out", 0)), int(vc.get("meaningful gain", 0)), int(vc.get("inconclusive", 0))))
+        check("Hoeffding version: wrong decisions", 0, int(hc.hoeffding_wrong.sum()))
+        both = hc.merge(s[["process", "n_cases", "rep", "t", "decision"]], on=["process", "n_cases", "rep", "t"],
+                        validate="1:1")
+        check("Hoeffding version: same 1,120 runs as the proposed interval", 1120,
+              int((both.proposed_decision == both.decision).sum()))
+    else:
+        FAILS.append("missing exploratory_hoeffding_comparison.csv")
+        print("FAIL run run_compare_hoeffding.py first")
+
+    # Fig. 3: illustrative sample sizes at eta = 0.05/25 (main Section 4.4)
+    eta = 0.05 / 25
+
+    def first_n(cond):
+        return next(n for n in range(100, 20001, 10) if cond(n))
+    n_v = first_n(lambda n: bo_upper(round(0.8 * n), n, eta) - bo_lower(round(0.8 * n), n, eta) < MARGIN)
+    n_l = first_n(lambda n: bo_lower(round(0.9 * n), n, eta) - bo_upper(round(0.8 * n), n, eta) > MARGIN)
+    check("Fig. 3: test units to rule out a gain at 80% accuracy (about)", 2200, int(round(n_v, -2)))
+    check("Fig. 3: test units to support a gain from 80 to 90% (about)", 1700, int(round(n_l, -2)))
+
+    # Fig. S1: decisions at other margins (strict inequalities), and no wrong decision at any margin
+    steps = pd.read_csv(R / "exploratory_all_steps_heldout_per_step.csv")
+    steps = steps[steps.analysed]
+    for m, sim_exp, expl_exp in ((2, (462, 80, 578), (8, 1, 15)), (10, (733, 32, 355), (15, 0, 9))):
+        a = m / 100
+        r_o, s_g = s.upper_end < a, s.lower_end > a
+        check(f"Fig. S1 simulations at {m} points", sim_exp, (int(r_o.sum()), int(s_g.sum()), int((~r_o & ~s_g).sum())))
+        e_o, e_g = steps.max_upper_pts < m, steps.min_lower_pts > m
+        check(f"Fig. S1 exploratory steps at {m} points", expl_exp, (int(e_o.sum()), int(e_g.sum()), int((~e_o & ~e_g).sum())))
+    wrong_any = 0
+    for m in [x / 100 for x in range(100, 1001, 5)]:
+        a = m / 100
+        for g in (s.true_gain, s.true_gain_cond):
+            wrong_any += int((((s.upper_end < a) & (g >= a)) | ((s.lower_end > a) & (g <= a))).sum())
+    check("Fig. S1: wrong decisions at margins from 1 to 10 points", 0, wrong_any)
 
 
 def benchmark():
-    print("\n== Initial benchmark (main Sections 6.2-6.3, Tables 5 and 8; Supplementary S1-S3)")
+    print("\n== Initial benchmark (main Sections 6.2-6.3, Table 7; Supplementary S1-S3, Table S10)")
     c = pd.read_csv(R / "v2b_confirmation.csv")
     c = c[c.confirmatory.astype(bool)]            # the ten selected steps; PTC is descriptive
     p = c[c.comparison == "primary_seq_vs_set"].set_index("point")
@@ -188,19 +241,19 @@ def benchmark():
     post = json.load(open(R / "posthoc_review.json"))
     prim = {r["point"]: r for r in post["primary"]}
     dec = {"gain ruled out": "ruled out", "inconclusive": "inconclusive", "meaningful gain": "supported"}
-    for step, n, a_len, a_set, a_seq, u0, h, rec, u, d in TABLE5:
+    for step, n, a_len, a_set, a_seq, u0, h, rec, u, d in TABLE_7:
         r, q = p.loc[step], prim[step]
         cnt = q["counts"]
-        check(f"Table 5 {step}: n", n, int(r.n_test))
-        check(f"Table 5 {step}: length-only accuracy", a_len, pts(r.acc_length_only), 1)
-        check(f"Table 5 {step}: set + length accuracy", a_set, pts(r.acc_set_cur_len), 1)
-        check(f"Table 5 {step}: sequence accuracy", a_seq, pts(r.acc_sequence), 1)
-        check(f"Table 5 {step}: U0", u0, pts(1 - bo_lower(cnt["set_rule_correct"], cnt["n"], r.a_one_sided)), 2)
-        check(f"Table 5 {step}: H", h, pts(q["history_only"]), 2)
-        check(f"Table 5 {step}: R", rec, pts(r.recon_ub), 2)
-        check(f"Table 5 {step}: U", u, pts(r.upper_end), 2)
-        check(f"Table 5 {step}: lower end", 0.0, pts(r.lower_end), 2)
-        check(f"Table 5 {step}: decision", d, dec[r.decision])
+        check(f"Table 7 {step}: n", n, int(r.n_test))
+        check(f"Table 7 {step}: length-only accuracy", a_len, pts(r.acc_length_only), 1)
+        check(f"Table 7 {step}: set + length accuracy", a_set, pts(r.acc_set_cur_len), 1)
+        check(f"Table 7 {step}: sequence accuracy", a_seq, pts(r.acc_sequence), 1)
+        check(f"Table 7 {step}: U0", u0, pts(1 - bo_lower(cnt["set_rule_correct"], cnt["n"], r.a_one_sided)), 2)
+        check(f"Table 7 {step}: H", h, pts(q["history_only"]), 2)
+        check(f"Table 7 {step}: R", rec, pts(r.recon_ub), 2)
+        check(f"Table 7 {step}: U", u, pts(r.upper_end), 2)
+        check(f"Table 7 {step}: lower end", 0.0, pts(r.lower_end), 2)
+        check(f"Table 7 {step}: decision", d, dec[r.decision])
     check("benchmark rule-outs", 3, int((p.decision == "gain ruled out").sum()))
     sec = c[c.comparison != "primary_seq_vs_set"].set_index(["point", "comparison"])
     for step, o, k in (("O_SELECTED_COMPLETE", 1.17, 1.17), ("W_Nabellen offertes_COMPLETE", 1.54, 1.54),
@@ -217,8 +270,8 @@ def benchmark():
     for step, dd, do in (("01_HOOFD_200_complete", 34.24, 4.39), ("09_AH_I_010_complete", 65.41, 0.45),
                          ("W_Validate application_ate_abort", 10.99, 0.45), ("O_Refused_complete", 33.65, 2.13)):
         q = pc.loc[step]
-        check(f"Table 8 {step}: fitted gap d", dd, pts((q.sequence_rule_correct - q.set_rule_correct) / q.n), 2)
-        check(f"Table 8 {step}: oracle difference d_O", do, pts((q.oracle_sequence_correct - q.oracle_set_correct) / q.n), 2)
+        check(f"Table S10 {step}: fitted gap d", dd, pts((q.sequence_rule_correct - q.set_rule_correct) / q.n), 2)
+        check(f"Table S10 {step}: difference of accuracy limits d_O", do, pts((q.oracle_sequence_correct - q.oracle_set_correct) / q.n), 2)
     st = pd.read_csv(R / "stageC.csv").set_index(["point", "comparison"])
     rgr = st.loc[("Record Goods Receipt", "primary_seq_vs_set")]
     check("Stage C: test orders", 9705, int(rgr.test_orders))
@@ -247,13 +300,13 @@ def benchmark():
 
 
 def heldout():
-    print("\n== Held-out validation (main Section 6.4, Tables 6 and 7)")
+    print("\n== Held-out validation (main Section 6.4, Tables 8, 9 and 10)")
     lv = R / "local_validation"
     flow = pd.read_csv(lv / "dataset_flow.csv").set_index("log")
     for log, tu, cand, sel in (("BPI13i", 1528, 0, 0), ("BPI18", 3205, 15, 1), ("RTFM", 30168, 8, 0), ("Sepsis", 204, 0, 0)):
-        check(f"Table 6 {log}: assigned test units", tu, int(flow.loc[log].units_assigned_to_testing))
-        check(f"Table 6 {log}: candidates", cand, int(flow.loc[log].eligible_screening_candidates))
-        check(f"Table 6 {log}: selected", sel, int(flow.loc[log].selected_steps))
+        check(f"Table 8 {log}: assigned test units", tu, int(flow.loc[log].units_assigned_to_testing))
+        check(f"Table 8 {log}: candidates", cand, int(flow.loc[log].eligible_screening_candidates))
+        check(f"Table 8 {log}: selected", sel, int(flow.loc[log].selected_steps))
     check("BPI 2013 development cases before the duration filter", 6017, int(flow.loc["BPI13i"].cases_before_duration_filter))
     check("BPI 2013 development cases kept", 164, int(flow.loc["BPI13i"].cases))
     check("BPI 2018 retained development cases", 11543, int(flow.loc["BPI18"].cases))
@@ -274,21 +327,21 @@ def heldout():
     for o, (cs, dd, lbs, lo, rec, h) in exp.items():
         r = conf.loc[o]
         n = int(r.n)
-        check(f"Table 7 {o}: n", 1180, n)
-        check(f"Table 7 {o}: C_seq", cs, int(r.seq_rule_correct))
-        check(f"Table 7 {o}: C_red", 908, int(r.set_rule_correct))
-        check(f"Table 7 {o}: O_seq", 1180, int(r.oracle_seq_correct))
-        check(f"Table 7 {o}: O_red", 988, int(r.oracle_set_correct))
-        check(f"Table 7 {o}: fitted gap", dd, pts(r.fitted_gap), 2)
-        check(f"Table 7 {o}: lower bound on fitted sequence accuracy", lbs, pts(bo_lower(cs, n, a)), 2)
-        check(f"Table 7 {o}: upper bound on best set + length accuracy", 86.53, pts(bo_upper(988, n, a)), 2)
-        check(f"Table 7 {o}: L", lo, pts(r.lower_end), 2)
-        check(f"Table 7 {o}: U = V = U0", 26.54, pts(r.upper_end), 2)
-        check(f"Table 7 {o}: V", 26.54, pts(r.upper_end_interval_only), 2)
-        check(f"Table 7 {o}: U0", 26.54, pts(r.ceiling_only), 2)
-        check(f"Table 7 {o}: R", rec, pts(r.recon_ub), 2)
-        check(f"Table 7 {o}: H", h, pts(r.history_only), 2)
-        check(f"Table 7 {o}: decision", "supported", r.decision)
+        check(f"Table 9 {o}: n", 1180, n)
+        check(f"Table 9 {o}: C_seq", cs, int(r.seq_rule_correct))
+        check(f"Table 9 {o}: C_red", 908, int(r.set_rule_correct))
+        check(f"Table 9 {o}: O_seq", 1180, int(r.oracle_seq_correct))
+        check(f"Table 9 {o}: O_red", 988, int(r.oracle_set_correct))
+        check(f"Table 9 {o}: fitted gap", dd, pts(r.fitted_gap), 2)
+        check(f"Table 9 {o}: lower bound on fitted sequence accuracy", lbs, pts(bo_lower(cs, n, a)), 2)
+        check(f"Table 9 {o}: upper bound on best set + length accuracy", 86.53, pts(bo_upper(988, n, a)), 2)
+        check(f"Table 9 {o}: L", lo, pts(r.lower_end), 2)
+        check(f"Table 9 {o}: U = V = U0", 26.54, pts(r.upper_end), 2)
+        check(f"Table 9 {o}: V", 26.54, pts(r.upper_end_interval_only), 2)
+        check(f"Table 9 {o}: U0", 26.54, pts(r.ceiling_only), 2)
+        check(f"Table 9 {o}: R", rec, pts(r.recon_ub), 2)
+        check(f"Table 9 {o}: H", h, pts(r.history_only), 2)
+        check(f"Table 9 {o}: decision", "supported", r.decision)
         eps = math.sqrt(math.log(1 / a) / (2 * n))
         hoeff = {"file": 3.56, "1": 3.73, "2": 3.64}[o]
         check(f"Hoeffding comparator {o}", hoeff, pts(max(0.0, (r.seq_rule_correct - r.oracle_set_correct) / n - 2 * eps)), 2)
@@ -304,9 +357,41 @@ def heldout():
         FAILS.append("missing exploratory_case_level_sensitivity.csv")
         print("FAIL run run_case_level_sensitivity.py first")
 
+    # where the gain comes from (main Table 10 and Section 6.4; exploratory)
+    rv_csv, rv_json = R / "exploratory_revoke_example.csv", R / "exploratory_revoke_example.json"
+    if rv_csv.exists() and rv_json.exists():
+        tab = pd.read_csv(rv_csv).set_index("activity_before_step")
+        for act, dn, dnext, dpct, tn, tnext, tpct in (
+                ("decide_complete", 3451, "calculate_complete", 97.4, 853, "calculate_complete", 97.0),
+                ("finish editing_complete", 1070, "decide_complete", 99.6, 282, "decide_complete", 100.0),
+                ("other", 236, "calculate_complete", 74.2, 45, "calculate_complete", 66.7)):
+            r = tab.loc[act]
+            check(f"Table 10 {act}: development n", dn, int(r.dev_n))
+            check(f"Table 10 {act}: development most frequent next", dnext, r.dev_most_frequent_next)
+            check(f"Table 10 {act}: development share", dpct, float(r.dev_most_frequent_next_pct), 1)
+            check(f"Table 10 {act}: test n", tn, int(r.test_n))
+            check(f"Table 10 {act}: test most frequent next", tnext, r.test_most_frequent_next)
+            check(f"Table 10 {act}: test share", tpct, float(r.test_most_frequent_next_pct), 1)
+        with open(rv_json, encoding="utf-8") as fh:
+            rv = json.load(fh)
+        check("previous-activity rule: test applicants", 1180, rv["test_applicants"])
+        check("previous-activity rule: correct", 1140, rv["previous_activity_rule_correct"])
+        check("previous-activity rule: accuracy (%)", 96.6, 100 * rv["previous_activity_rule_correct"] / rv["test_applicants"], 1)
+        check("previous-activity rule: fewer correct than prefix majority", 6,
+              rv["prefix_majority_correct"] - rv["previous_activity_rule_correct"])
+        check("revoke decision: distinct test prefixes", 1004, rv["distinct_test_prefixes"])
+        check("revoke decision: set + length states", 198, rv["set_length_states"])
+        check("revoke decision: test histories with decide and finish editing", 1180,
+              rv["test_histories_with_decide_and_finish_editing"])
+        check("revoke decision: steps sharing the time stamp of the next event", 0,
+              rv["test_steps_sharing_time_stamp_with_next_event"])
+    else:
+        FAILS.append("missing exploratory_revoke_example.csv/.json")
+        print("FAIL run run_revoke_example.py first")
+
 
 def all_steps():
-    print("\n== Exploratory analysis of all candidate steps (main Section 6.5, Tables 8 and 9, Fig. 4; Table S6)")
+    print("\n== Exploratory analysis of all candidate steps (main Section 6.5, Table 11, Fig. 5; Tables S6 and S10)")
     f = R / "exploratory_all_steps_heldout_per_step.csv"
     if not f.exists():
         FAILS.append("missing exploratory_all_steps_heldout_per_step.csv")
@@ -330,10 +415,10 @@ def all_steps():
     check("steps where min(U0,R,H) rules out", 12, int(done.min_U0_R_H_rules_out_all_orders.sum()))
     check("steps where min(V,H) rules out under all orders", 12, int(done.min_V_H_rules_out_all_orders.sum()))
     small_h, ceiling = done.max_history_H_pts < 5, (done.max_history_H_pts >= 5) & (done.max_ceiling_U0_pts < 5)
-    check("Fig. 4: small reconstruction loss (H < 5)", 9, int(small_h.sum()))
-    check("Fig. 4: of which ruled out", 8, int((small_h & (done.confirmed_decision == "ruled out (confirmed)")).sum()))
-    check("Fig. 4: reduced rule near the ceiling (U0 < 5 <= H)", 3, int(ceiling.sum()))
-    check("Fig. 4: of which ruled out", 3, int((ceiling & (done.confirmed_decision == "ruled out (confirmed)")).sum()))
+    check("Fig. 5: small reconstruction loss (H < 5)", 9, int(small_h.sum()))
+    check("Fig. 5: of which ruled out", 8, int((small_h & (done.confirmed_decision == "ruled out (confirmed)")).sum()))
+    check("Fig. 5: reduced rule near the ceiling (U0 < 5 <= H)", 3, int(ceiling.sum()))
+    check("Fig. 5: of which ruled out", 3, int((ceiling & (done.confirmed_decision == "ruled out (confirmed)")).sum()))
     idx = done.set_index("step")
     dec = {"ruled out": "ruled out (confirmed)", "supported": "supported (confirmed)", "inconclusive": "not confirmed"}
     for log, step, n, length, amb, lo, u, u0, rec, h, d in TABLE_S6:
@@ -350,8 +435,8 @@ def all_steps():
     for step, dd, do in (("calculate_complete", 4.12, 26.24), ("check_complete", 0.57, 6.97),
                          ("finish payment_complete", 0.97, 30.60), ("remove document_complete", 1.72, 10.59),
                          ("save_complete", 4.63, 10.65)):
-        check(f"Table 8 {step}: fitted gap d", dd, float(idx.loc[step].fitted_gap_file_pts), 2)
-        check(f"Table 8 {step}: oracle difference d_O", do, float(idx.loc[step].oracle_difference_file_pts), 2)
+        check(f"Table S10 {step}: fitted gap d", dd, float(idx.loc[step].fitted_gap_file_pts), 2)
+        check(f"Table S10 {step}: difference of accuracy limits d_O", do, float(idx.loc[step].oracle_difference_file_pts), 2)
     dis = done[(done.fitted_gap_file_pts - 5) * (done.oracle_difference_file_pts - 5) < 0]
     check("steps where d and d_O fall on opposite sides of the margin", 5, len(dis))
 
