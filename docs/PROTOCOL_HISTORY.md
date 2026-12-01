@@ -83,3 +83,26 @@ steps reuses the held-out test units; its family was fixed from development data
 - The held-out validation was rerun from scratch on Linux (Python 3.13.18 with the audited library
   versions). Screening, frozen selection and decisions were identical; only run times and the last
   two or three digits of 16-digit floating-point values differed from the archived Windows run.
+
+## Update after an expert review (December 2026)
+
+This update brings the archive into line with the submitted manuscript and Online Resource 1. No
+planned analysis was rerun and no frozen file was changed.
+
+- `make_figures.py` now draws every data figure with the paper's current numbering: Fig. 3
+  (illustrative sample sizes, from Eq. (3) alone), Fig. 4 (decisions in the simulations; formerly
+  Fig. 3), Fig. 5 (all candidate held-out steps; formerly Fig. 4) and Fig. S1 (decisions at margins
+  from 1 to 10 points). Labels use the paper's terms (fitted accuracy gap, difference of accuracy
+  limits). The plotted counts are unchanged.
+- `run_compare_hoeffding.py` (new, post hoc) repeats the simulation decisions with Hoeffding bounds
+  in place of Eq. (3), with the same target, budget and decision rule. It reads saved results only
+  and writes `results/exploratory_hoeffding_comparison.csv`.
+- `run_revoke_example.py` (new, exploratory) computes main Table 10 and the counts quoted with it
+  for `revoke decision_complete`, using the frozen held-out examples in file order. It stops unless
+  prefix majority reproduces the archived test count. It writes
+  `results/exploratory_revoke_example.csv` and `.json`.
+- `verify_reported_counts.py` uses the current table and figure numbers and also checks the
+  Hoeffding comparison, the threshold convention for point estimates (an estimate of at least five
+  points claims a gain; a strict threshold would give 33 instead of 34 errors for the difference of
+  accuracy limits), Fig. 3, Fig. S1 and main Table 10: 676 checks in total.
+- `README.md` uses the current numbering. Two tests were added for the new scripts (76 tests).
