@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Event logs: public data, not redistributed (see docs/DATA.md)
+bpi_events/*
+stageD_events/*
+!bpi_events/README.md
+!stageD_events/README.md
+*.xes
+*.xes.gz
+
+# Files written when the analyses are run again
+analysis/results/stageB_candidate/
+analysis/results/local_validation/checkpoints.sqlite
+analysis/results/local_validation/run_lock.sqlite
+analysis/results/local_validation/*_partial.csv
+analysis/results/local_validation/SEND_TO_REVIEW.zip
+analysis/results/local_validation/SEND_TO_REVIEW.zip.tmp
