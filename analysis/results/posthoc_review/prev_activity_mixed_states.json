@@ -1,0 +1,7 @@
+{
+  "reduced_states": 198,
+  "states_with_both_predecessors": 59,
+  "applicants_in_these_states": 759,
+  "distinct_prefixes": 1004,
+  "prefixes_observed_once": 952
+}

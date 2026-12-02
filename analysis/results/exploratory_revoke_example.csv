@@ -1,0 +1,4 @@
+activity_before_step,dev_n,dev_most_frequent_next,dev_most_frequent_next_pct,test_n,test_most_frequent_next,test_most_frequent_next_pct
+decide_complete,3451,calculate_complete,97.42103738046943,853,calculate_complete,96.95193434935521
+finish editing_complete,1070,decide_complete,99.62616822429906,282,decide_complete,100.0
+other,236,calculate_complete,74.15254237288136,45,calculate_complete,66.66666666666667

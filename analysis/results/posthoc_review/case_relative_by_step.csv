@@ -1,0 +1,25 @@
+log,step,archived_decision,case_relative_decision,max_U_points,max_R_points,simple_population_rule_out
+BPI18,abort payment_complete,ruled out (confirmed),ruled out (confirmed),1.419605317627004,99.89161985166106,True
+BPI18,begin editing_complete,not confirmed,not confirmed,7.173823351402908,22.161088413540085,False
+BPI18,begin payment_complete,ruled out (confirmed),ruled out (confirmed),1.4626800216282154,99.89203307862122,True
+BPI18,calculate_complete,not confirmed,not confirmed,40.506180932131194,99.38098567290233,False
+BPI18,check_complete,not confirmed,not confirmed,29.0616042084328,97.75632088503629,False
+BPI18,decide_complete,ruled out (confirmed),ruled out (confirmed),2.905359438090094,99.89203307862122,True
+BPI18,finish editing_complete,not confirmed,not confirmed,17.595934263022507,54.5215020165229,False
+BPI18,finish payment_complete,not confirmed,not confirmed,48.324089359783514,99.98457253111091,False
+BPI18,initialize_complete,not confirmed,not confirmed,7.809050348552526,19.680923718460885,False
+BPI18,insert document_complete,not confirmed,not confirmed,7.4244323190909896,97.71330733135015,False
+BPI18,mail income_complete,ruled out (confirmed),ruled out (confirmed),0.4807167170349347,0.4807167170349347,True
+BPI18,mail valid_complete,ruled out (confirmed),ruled out (confirmed),0.40580296326908627,0.40580296326908627,True
+BPI18,performed_complete,not confirmed,not confirmed,38.78703066302647,98.17272201232831,False
+BPI18,remove document_complete,not confirmed,not confirmed,37.72645051327872,100.0,False
+BPI18,revoke decision_complete,supported (confirmed),supported (confirmed),27.857849015187963,99.98028125404947,False
+BPI18,save_complete,not confirmed,not confirmed,36.693809831191494,96.81418320714079,False
+RTFM,Add penalty_complete,ruled out (confirmed),ruled out (confirmed),2.7303496271968597,4.105556324659753,True
+RTFM,Create Fine_complete,ruled out (confirmed),ruled out (confirmed),0.7600492423459726,0.8742187177720018,True
+RTFM,Insert Date Appeal to Prefecture_complete,not confirmed,not confirmed,6.72528071304238,6.72528071304238,False
+RTFM,Insert Fine Notification_complete,ruled out (confirmed),ruled out (confirmed),1.129501212242312,1.129501212242312,True
+RTFM,Payment_complete,ruled out (confirmed),ruled out (confirmed),4.9071405202210645,4.939254431918494,True
+RTFM,Send Appeal to Prefecture_complete,not confirmed,not confirmed,11.628106899374046,24.865896897426587,False
+RTFM,Send Fine_complete,ruled out (confirmed),ruled out (confirmed),0.8911894736529979,0.8911894736529979,True
+RTFM,Send for Credit Collection_complete,ruled out (confirmed),ruled out (confirmed),0.09281408753260001,5.106762143296184,True

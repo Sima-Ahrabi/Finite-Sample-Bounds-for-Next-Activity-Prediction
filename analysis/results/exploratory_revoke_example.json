@@ -1,0 +1,31 @@
+{
+  "log": "BPI18",
+  "step": "revoke decision_complete",
+  "order": "file",
+  "test_applicants": 1180,
+  "development_examples": 4757,
+  "previous_activity_rule_correct": 1140,
+  "prefix_majority_correct": 1146,
+  "distinct_test_prefixes": 1004,
+  "set_length_states": 198,
+  "test_histories_with_decide_and_finish_editing": 1180,
+  "test_steps_sharing_time_stamp_with_next_event": 0,
+  "other_previous_activities_development": [
+    "abort payment_complete",
+    "begin editing_complete",
+    "calculate_complete",
+    "finish payment_complete",
+    "insert document_complete",
+    "remove document_complete",
+    "save_complete"
+  ],
+  "other_previous_activities_test": [
+    "abort payment_complete",
+    "begin editing_complete",
+    "calculate_complete",
+    "insert document_complete",
+    "remove document_complete",
+    "revoke approval_complete",
+    "save_complete"
+  ]
+}

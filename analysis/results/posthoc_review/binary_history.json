@@ -1,0 +1,120 @@
+{
+  "development_selection": {
+    "n_devfit": 4272,
+    "n_devvalidation": 485,
+    "candidate_validation_scores": {
+      "abort payment_complete": 361,
+      "begin editing_complete": 361,
+      "calculate_complete": 361,
+      "decide_complete": 441,
+      "finish editing_complete": 465,
+      "finish payment_complete": 361,
+      "insert document_complete": 361,
+      "remove document_complete": 361,
+      "save_complete": 361
+    },
+    "chosen": "finish editing_complete"
+  },
+  "evaluations": [
+    {
+      "ordering": "file",
+      "n": 1180,
+      "chosen_previous_activity": "finish editing_complete",
+      "outputs_false_true": [
+        "calculate_complete",
+        "decide_complete"
+      ],
+      "correct_bit": 1139,
+      "correct_sequence": 1146,
+      "empirical_set_correct": 988,
+      "set_states": 198,
+      "sequence_states": 1004,
+      "both_right": 1137,
+      "bit_only_right": 2,
+      "seq_only_right": 9,
+      "both_wrong": 32,
+      "exploratory_L_vs_set_points": 8.286334446247057,
+      "exploratory_ceiling_for_full_minus_bit_points": 5.182963500421545
+    },
+    {
+      "ordering": "archived seed 1",
+      "n": 1180,
+      "chosen_previous_activity": "finish editing_complete",
+      "outputs_false_true": [
+        "calculate_complete",
+        "decide_complete"
+      ],
+      "correct_bit": 1139,
+      "correct_sequence": 1148,
+      "empirical_set_correct": 988,
+      "set_states": 198,
+      "sequence_states": 1150,
+      "both_right": 1138,
+      "bit_only_right": 1,
+      "seq_only_right": 10,
+      "both_wrong": 31,
+      "exploratory_L_vs_set_points": 8.286334446247057,
+      "exploratory_ceiling_for_full_minus_bit_points": 5.182963500421545
+    },
+    {
+      "ordering": "archived seed 2",
+      "n": 1180,
+      "chosen_previous_activity": "finish editing_complete",
+      "outputs_false_true": [
+        "calculate_complete",
+        "decide_complete"
+      ],
+      "correct_bit": 1139,
+      "correct_sequence": 1147,
+      "empirical_set_correct": 988,
+      "set_states": 198,
+      "sequence_states": 1148,
+      "both_right": 1138,
+      "bit_only_right": 1,
+      "seq_only_right": 9,
+      "both_wrong": 32,
+      "exploratory_L_vs_set_points": 8.286334446247057,
+      "exploratory_ceiling_for_full_minus_bit_points": 5.182963500421545
+    },
+    {
+      "ordering": "within-case seed 1",
+      "n": 1180,
+      "chosen_previous_activity": "finish editing_complete",
+      "outputs_false_true": [
+        "calculate_complete",
+        "decide_complete"
+      ],
+      "correct_bit": 1139,
+      "correct_sequence": 1147,
+      "empirical_set_correct": 988,
+      "set_states": 198,
+      "sequence_states": 1154,
+      "both_right": 1138,
+      "bit_only_right": 1,
+      "seq_only_right": 9,
+      "both_wrong": 32,
+      "exploratory_L_vs_set_points": 8.286334446247057,
+      "exploratory_ceiling_for_full_minus_bit_points": 5.182963500421545
+    },
+    {
+      "ordering": "within-case seed 2",
+      "n": 1180,
+      "chosen_previous_activity": "finish editing_complete",
+      "outputs_false_true": [
+        "calculate_complete",
+        "decide_complete"
+      ],
+      "correct_bit": 1139,
+      "correct_sequence": 1147,
+      "empirical_set_correct": 988,
+      "set_states": 198,
+      "sequence_states": 1144,
+      "both_right": 1138,
+      "bit_only_right": 1,
+      "seq_only_right": 9,
+      "both_wrong": 32,
+      "exploratory_L_vs_set_points": 8.286334446247057,
+      "exploratory_ceiling_for_full_minus_bit_points": 5.182963500421545
+    }
+  ]
+}

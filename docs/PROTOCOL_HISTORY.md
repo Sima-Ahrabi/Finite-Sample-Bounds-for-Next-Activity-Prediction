@@ -106,3 +106,26 @@ planned analysis was rerun and no frozen file was changed.
   points claims a gain; a strict threshold would give 33 instead of 34 errors for the difference of
   accuracy limits), Fig. 3, Fig. S1 and main Table 10: 676 checks in total.
 - `README.md` uses the current numbering. Two tests were added for the new scripts (76 tests).
+
+## Post hoc checks before submission (December 2026)
+
+No planned analysis was rerun and no frozen file was changed.
+
+- Held-out tie order. `scripts/convert_xes.py` numbers events across the whole source file, and
+  `apply_order` in `run_stageD_v5.py` computes each tie key from the seed, the case identifier and
+  this file position. A case's tie order can therefore change when earlier cases in the file change.
+  The docstring of `apply_order` ("a case's order depends on nothing else") and the earlier
+  description in the paper were too strong. The test
+  `test_apply_order_moves_only_tied_events_and_ignores_other_cases` removes the other case after
+  the positions are assigned, so it does not detect this. The frozen code is kept as the record of
+  the planned analysis, and the paper now describes what it does. `posthoc_review/check_case_order.py`
+  repeats the held-out study and the analysis of all candidate steps with positions counted within
+  each case: every decision was unchanged (Online Resource 1, Section S11.1).
+- `posthoc_review/check_sparse_contexts.py`: simulation with rare reduced histories (Section S11.2).
+- `posthoc_review/check_count_learner.py`: process C with other sequence rules (Section S11.3).
+- `posthoc_review/check_binary_history.py`: one-question rule at `revoke decision_complete`
+  (Section S11.4).
+- `results/exploratory_revoke_example.csv` and `.json`, written by `run_revoke_example.py`, were
+  missing from the public repository and are restored. With them, `verify_reported_counts.py`
+  passes 676 of 676 checks. It does not cover the post hoc checks above; their outputs are in
+  `results/posthoc_review/`.
