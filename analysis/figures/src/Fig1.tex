@@ -1,0 +1,99 @@
+% Fig. 1 of the paper: encodings, states and accuracy limits (a); decisions at the margin (b).
+% Rebuilt in TikZ from the published Fig1.pdf (same coordinates, fonts, colours and line widths).
+% Compile with: pdflatex Fig1.tex  ->  Fig1.pdf
+\documentclass[10pt,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+
+\definecolor{boxblue}{rgb}{0.13725,0.43922,0.80392}
+\definecolor{boxfill}{rgb}{0.9098,0.9412,0.98431}
+\definecolor{tgrey}{gray}{0.4}
+\definecolor{sepgrey}{gray}{0.64}
+\definecolor{dashgrey}{gray}{0.3}
+\definecolor{ciblue}{rgb}{0.14511,0.4902,0.87843}
+\definecolor{ciorange}{rgb}{0.95686,0.44707,0.18825}
+\definecolor{cigrey}{gray}{0.54903}
+
+\begin{document}
+\begin{tikzpicture}[x=1bp, y=1bp,
+    every node/.style={inner sep=0pt, outer sep=0pt, font=\small},
+    txt/.style={anchor=base west},
+    note/.style={anchor=base west, font=\footnotesize, text=tgrey},
+    state/.style={draw=boxblue, fill=boxfill, line width=0.6pt, rounded corners=2pt}]
+\useasboundingbox (0,0) rectangle (435.569,259.197);
+
+% ------------------------------------------------------------------ (a)
+\node[txt, font=\small\bfseries] at (14.52,246.16) {(a)};
+\node[txt, font=\small\bfseries] at (6.31,234.8) {History $\rightarrow$ next label};
+\node[note] at (20.51,222.13) {three test histories};
+\node[txt] at (26.8,202.23)  {$\langle a,b,a,c\rangle\rightarrow d$};
+\node[txt] at (27.05,180.97) {$\langle b,a,a,c\rangle\rightarrow e$};
+\node[txt] at (27.27,159.71) {$\langle a,b,b,c\rangle\rightarrow d$};
+
+\node[txt, font=\small\bfseries] at (139.93,234.8) {Sequence};
+\node[note] at (118.72,222.91) {keeps order and counts};
+\draw[state] (122.26,196.53) rectangle (200.21,212.41);
+\draw[state] (122.26,175.27) rectangle (200.21,191.14);
+\draw[state] (122.26,154.01) rectangle (200.21,169.88);
+\node[txt] at (142.66,202.23) {$\langle a,b,a,c\rangle$};
+\node[txt] at (142.66,180.97) {$\langle b,a,a,c\rangle$};
+\node[txt] at (143.12,159.71) {$\langle a,b,b,c\rangle$};
+
+\node[txt, font=\small\bfseries] at (219.06,234.57) {Multiset + current};
+\node[note] at (237.49,222.13) {removes order};
+\draw[state] (224.31,175.27) rectangle (302.26,212.41);
+\draw[state] (224.31,154.01) rectangle (302.26,169.88);
+\node[txt] at (239.73,191.13) {$([a^2,b,c],\,c)$};
+\node[txt] at (239.73,159.24) {$([a,b^2,c],\,c)$};
+
+\node[txt, font=\small\bfseries] at (335.7,234.8) {Set + length};
+\node[note] at (317.99,222.13) {removes order and counts};
+\draw[state] (326.36,154.01) rectangle (404.31,212.41);
+\node[txt] at (336.7,180.97) {$(\{a,b,c\},\,c,\,4)$};
+
+\draw[sepgrey, line width=0.4pt] (16.67,146.36) -- (409.27,146.36);
+% row label, centred where the former one-line label was centred
+\node[anchor=base west, font=\footnotesize] (rowref) at (20.19,133.9) {\phantom{Empirical oracle}};
+\node[anchor=base, font=\footnotesize] at (rowref.base) {Empirical accuracy limit};
+\node[txt] at (134.46,132.78) {3 of 3 correct};
+\node[txt] at (236.51,132.78) {2 of 3 correct};
+\node[txt] at (338.56,132.78) {2 of 3 correct};
+
+% ------------------------------------------------------------------ (b)
+\node[txt, font=\small\bfseries] at (14.52,101.6) {(b)};
+\draw[tgrey, line width=0.5pt] (115.88,30.13) -- (379.51,30.13);
+\foreach \x in {115.88,203.76,291.63,379.51}
+  \draw[tgrey, line width=0.5pt] (\x,30.13) -- (\x,27.87);
+\node[note] at (113.76,20.06) {0};
+\node[note] at (201.64,20.06) {5};
+\node[note] at (287.39,20.06) {10};
+\node[note] at (375.27,20.06) {15};
+\node[note] (axref) at (125.97,8.3) {\phantom{Gain in optimal accuracy (percentage points; schematic intervals)}};
+\node[anchor=base, font=\footnotesize, text=tgrey] at (axref.base) {Loss in optimal accuracy (percentage points; schematic intervals)};
+
+\draw[dashgrey, line width=0.6pt, dash pattern=on 3pt off 3pt] (203.76,30.13) -- (203.76,103.84);
+\node[txt, font=\footnotesize] at (208.69,100.4) {margin $\delta=5$};
+
+% decision labels, right-aligned where the former labels ended
+\node[txt] (r1) at (45.8,85.16)  {\phantom{Gain ruled out}};
+\node[txt] (r2) at (42.42,63.35) {\phantom{Gain supported}};
+\node[anchor=base east] at (r1.base east) {Simpler history sufficient};
+\node[anchor=base east] at (r2.base east) {Relevant loss supported};
+\node[txt] at (56.33,39.8) {Inconclusive};
+
+\draw[ciblue, line width=2.4pt, line cap=round] (115.88,88.25) -- (168.61,88.25);
+\draw[ciblue, line width=0.8pt] (115.88,84.28) -- (115.88,92.21) (168.61,84.28) -- (168.61,92.21);
+\draw[ciorange, line width=2.4pt, line cap=round] (238.91,65.57) -- (326.78,65.57);
+\draw[ciorange, line width=0.8pt] (238.91,61.6) -- (238.91,69.54) (326.78,61.6) -- (326.78,69.54);
+\draw[cigrey, line width=2.4pt, line cap=round] (133.46,42.89) -- (291.63,42.89);
+\draw[cigrey, line width=0.8pt] (133.46,38.92) -- (133.46,46.86) (291.63,38.92) -- (291.63,46.86);
+\node[note] at (113.0,94.03) {$L$};
+\node[note] at (165.32,94.03) {$U$};
+
+\node[txt, font=\footnotesize] at (390.11,85.78) {$U<5$};
+\node[txt, font=\footnotesize] at (390.11,63.1)  {$L>5$};
+\node[txt, font=\footnotesize] at (390.11,40.84) {$L\le 5\le U$};
+\end{tikzpicture}
+\end{document}

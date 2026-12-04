@@ -1,0 +1,125 @@
+% Fig. 2 of the paper: fitting and testing at one step (a); how the accuracy bounds give L, V and U0 (b).
+% Rebuilt in TikZ from the published Fig2.pdf (same coordinates, fonts, colours and line widths).
+% Compile with: pdflatex Fig2.tex  ->  Fig2.pdf
+\documentclass[10pt,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+
+\definecolor{boxblue}{rgb}{0.13725,0.43922,0.80392}
+\definecolor{boxfill}{rgb}{0.9098,0.9412,0.98431}
+\definecolor{tgrey}{gray}{0.4}
+\definecolor{ciblue}{rgb}{0.14511,0.4902,0.87843}
+\definecolor{ciorange}{rgb}{0.95686,0.44707,0.18825}
+\definecolor{seqfill}{rgb}{0.84612,0.90823,0.97812}
+\definecolor{redfill}{rgb}{0.99223,0.90047,0.85388}
+
+% arrow head pointing down (tip at #1,#2) and up (tip at #1,#2)
+\newcommand{\downhead}[2]{\filldraw[tgrey, line width=0.6pt, line join=miter]
+  (#1,#2) -- ++(1.195,3.16) -- ++(-1.195,-1.05) -- ++(-1.195,1.05) -- cycle;}
+\newcommand{\uphead}[2]{\filldraw[tgrey, line width=0.6pt, line join=miter]
+  (#1,#2) -- ++(1.195,-3.17) -- ++(-1.195,1.05) -- ++(-1.195,-1.05) -- cycle;}
+\newcommand{\LB}{\mathrm{LB}_\eta}
+\newcommand{\UB}{\mathrm{UB}_\eta}
+
+\begin{document}
+\begin{tikzpicture}[x=1bp, y=1bp,
+    every node/.style={inner sep=0pt, outer sep=0pt, font=\small},
+    txt/.style={anchor=base west},
+    small/.style={anchor=base west, font=\footnotesize},
+    note/.style={anchor=base west, font=\footnotesize, text=tgrey},
+    plain/.style={draw=tgrey, fill=white, line width=0.6pt, rounded corners=2pt},
+    stepbox/.style={draw=boxblue, fill=boxfill, line width=0.6pt, rounded corners=2pt},
+    flow/.style={tgrey, line width=0.6pt}]
+\useasboundingbox (0,-21.90) rectangle (468.077,288.407);
+
+% ------------------------------------------------------------------ (a)
+\node[txt, font=\small\bfseries] at (6.31,275.37) {(a)};
+
+\draw[plain] (8.73,254.08) rectangle (118.74,269.97);
+\node[txt] at (36.2,259.81) {Training data};
+\draw[plain] (124.24,253.56) rectangle (210.16,270.49);
+\node[txt] at (128.66,259.78) {Test data ($n$ units)};
+
+\draw[stepbox] (8.73,201.5) rectangle (118.74,239.31);
+\node[txt] at (22.28,229.15) {Fitted rules for both};
+\node[txt] at (15.17,218.19) {encodings (any learner);};
+\node[txt] at (19.18,207.23) {reconstruction map $m$};
+
+\draw[stepbox] (12.98,141.2) rectangle (208.04,186.73);
+\node[txt] at (62.45,176.57) {Counts on the test data};
+\node[anchor=base east, font=\footnotesize] at (59.85,166.95) {$C_{\mathrm{seq}},\,C_{\mathrm{red}}$};
+\node[small] at (59.85,166.95) {:\ correct predictions of the fitted rules};
+\node[anchor=base east, font=\footnotesize] at (59.85,157.49) {$O_{\mathrm{seq}},\,O_{\mathrm{red}}$};
+\node[small] at (59.85,157.49) {:\ correct counts of the accuracy limits};
+\node[anchor=base east, font=\footnotesize] at (59.85,148.02) {$M$};
+\node[small] at (59.85,148.02) {:\ reconstruction failures};
+
+\draw[stepbox] (12.98,99.58) rectangle (208.04,126.43);
+\node[txt] at (22.76,116.27) {One-sided confidence bounds $\LB$ and $\UB$};
+\node[txt] at (45.61,105.31) {for unequal success probabilities};
+
+\draw[stepbox] (12.98,44.95) rectangle (208.04,84.81);
+\node[txt] at (34.47,74.1) {$L=\max\{0,\ \LB(C_{\mathrm{seq}})-\UB(O_{\mathrm{red}})\}$};
+\node[txt] at (19.96,63.14) {$V=\UB(O_{\mathrm{seq}})-\LB(C_{\mathrm{red}})$,\quad$R=\UB(M)$};
+\node[txt] at (40.89,51.18) {interval $[L,U]$ with $U=\min(V,R)$};
+
+\draw[boxblue, fill=white, line width=0.6pt, rounded corners=2pt] (12.98,-18.62) rectangle (208.04,30.18);
+% decision rule, one line per decision; lines centred on the box (x = 110.51)
+\node[anchor=base] at (110.51,19.97)  {Decision at margin $\delta$:};
+\node[anchor=base] at (110.51,9.02)   {simpler history sufficient if $U<\delta$;};
+\node[anchor=base] at (110.51,-1.93)  {relevant loss supported if $L>\delta$;};
+\node[anchor=base] at (110.51,-12.88) {otherwise inconclusive};
+
+\draw[flow] (63.74,253.78) -- (63.74,242.72);   \downhead{63.74}{240.46}
+\draw[flow] (63.74,201.2) -- (63.74,190.14);    \downhead{63.74}{187.88}
+\draw[flow] (167.2,253.26) -- (167.2,190.14);   \downhead{167.2}{187.88}
+\draw[flow] (110.51,140.9) -- (110.51,129.84);  \downhead{110.51}{127.58}
+\draw[flow] (110.51,99.28) -- (110.51,88.22);   \downhead{110.51}{85.96}
+\draw[flow] (110.51,44.66) -- (110.51,33.6);    \downhead{110.51}{31.33}
+
+% ------------------------------------------------------------------ (b)
+\node[txt, font=\small\bfseries] at (244.42,275.37) {(b)};
+\draw[flow] (252.24,23.91) -- (252.24,265.99);  \uphead{252.24}{268.26}
+\node[note, rotate=90] at (245.16,91.44) {optimal accuracy (schematic)};
+\draw[tgrey, line width=0.5pt, dash pattern=on 0.5pt off 1pt] (252.24,262.02) -- (449.25,262.02);
+\node[note] at (258.59,267.09) {accuracy};
+\node[note] at (293.65,267.09) {$=1$};
+
+% sequence: accuracy interval, accuracy limit and fitted rule
+\draw[ciblue, fill=seqfill, line width=0.7pt] (301.0,134.46) rectangle (316.87,217.37);
+\fill[ciblue] (308.94,153.59) circle[radius=2.39];
+\fill[ciblue] (308.94,198.24) circle[radius=2.39];
+\node[small] at (255.61,215.46) {$\UB(O_{\mathrm{seq}})$};
+\node[note] (lref) at (274.41,195.49) {\phantom{oracle}};
+\node[anchor=east, align=right, font=\footnotesize, text=tgrey] at (lref.east |- 0,198.24) {accuracy\\limit};
+\node[note] at (259.35,150.85) {fitted rule};
+\node[small] at (257.06,132.55) {$\LB(C_{\mathrm{seq}})$};
+\node[anchor=base west, font=\footnotesize\bfseries] at (289.34,228.11) {Sequence};
+
+% set + length: accuracy interval, accuracy limit and fitted rule
+\draw[ciorange, fill=redfill, line width=0.7pt] (360.53,45.17) rectangle (376.4,115.33);
+\fill[ciorange] (368.46,64.3) circle[radius=2.39];
+\fill[ciorange] (368.46,96.19) circle[radius=2.39];
+\node[small] at (381.33,113.42) {$\UB(O_{\mathrm{red}})$};
+\node[anchor=west, align=left, font=\footnotesize, text=tgrey] at (381.33,96.19) {accuracy\\limit};
+\node[note] at (381.33,64.75) {fitted rule};
+\node[small] at (381.33,43.26) {$\LB(C_{\mathrm{red}})$};
+\node[anchor=base west, font=\footnotesize\bfseries] at (341.2,31.25) {Set + length};
+
+% L, V and U0
+\draw[tgrey, line width=0.4pt, dash pattern=on 3pt off 2pt]
+  (360.53,115.33) -- (338.7,115.33)  (316.87,134.46) -- (338.7,134.46)
+  (316.87,217.37) -- (430.83,217.37) (422.32,45.17) -- (430.83,45.17);
+\draw[black, line width=0.8pt] (338.7,115.33) -- (338.7,134.46)
+  (335.86,115.33) -- (341.53,115.33) (335.86,134.46) -- (341.53,134.46);
+\node[txt] at (335.56,138.55) {$L$};
+\draw[black, line width=0.8pt] (430.83,45.17) -- (430.83,217.37)
+  (427.99,45.17) -- (433.66,45.17) (427.99,217.37) -- (433.66,217.37);
+\node[txt] at (436.61,131.4) {$V$};
+\draw[tgrey, line width=0.5pt] (446.42,45.17) -- (446.42,262.02)
+  (444.15,45.17) -- (448.69,45.17) (444.15,262.02) -- (448.69,262.02);
+\node[txt, text=tgrey] at (451.35,225.44) {$U_0$};
+\end{tikzpicture}
+\end{document}
