@@ -129,3 +129,21 @@ No planned analysis was rerun and no frozen file was changed.
   missing from the public repository and are restored. With them, `verify_reported_counts.py`
   passes 676 of 676 checks. It does not cover the post hoc checks above; their outputs are in
   `results/posthoc_review/`.
+
+## Readability revision of the paper (December 2026)
+
+No analysis was rerun and no frozen file was changed. All plotted numbers are unchanged.
+
+- The paper now calls the quantity $D$ the *accuracy loss* caused by simplifying the history
+  (earlier: the *gain* of keeping the sequence). The code, the result files and their column names
+  keep the word *gain*; both words mean the same quantity.
+- `make_figures.py`: only text labels changed. Decisions are labelled "Simpler history sufficient",
+  "Relevant loss supported" and "Inconclusive" (Fig. 5: "No confirmed decision"); "three orders"
+  became "three orderings"; Fig. 5 says "Few reconstruction failures" and "Reduced rule close to
+  100% accuracy"; the y-axis of Fig. S1 is "Number of evaluations". `results/figures/` holds the
+  regenerated PDFs.
+- `figures/src/Fig1.tex` and `figures/src/Fig2.tex` (new): TikZ sources of the schematic Figs. 1
+  and 2, which were missing from the repository. They were rebuilt from the published PDFs with the
+  same layout and the new labels (for example, "empirical accuracy limit" instead of "empirical
+  oracle").
+- `README.md` uses the paper's current section and table numbers.
