@@ -5,9 +5,11 @@ This repository contains the code, the frozen analysis plans and all result file
 
 The study asks how much optimal next-activity accuracy is lost when the history at a process step
 is reduced from the full sequence of activities to the set of distinct activities, the current
-activity and the number of events. The code computes finite-sample confidence bounds for this gain
-and, at a margin of five percentage points, decides whether the gain is ruled out, supported or
-inconclusive. It covers three evaluations: simulations with known gains, an initial temporal
+activity and the number of events. The code computes finite-sample confidence bounds for this
+accuracy loss and, at a margin of five percentage points, decides whether the simpler history is
+sufficient (a relevant loss is ruled out), a relevant loss is supported, or the evidence is
+inconclusive. The code and the result files use the earlier word *gain* (of keeping the sequence)
+for this loss. It covers three evaluations: simulations with known losses, an initial temporal
 benchmark on BPI Challenge logs, and a held-out validation on four further public logs.
 
 ## Contents
@@ -20,6 +22,7 @@ analysis/                 code, frozen plans and results; run every command from
   results/                every result file used in the paper (see the table below)
   run_*.py                analysis entry points
   make_figures.py         data figures of the paper (Figs. 3-5 and Fig. S1)
+  figures/src/            TikZ sources of the schematic Figs. 1 and 2 (compile with pdflatex)
   verify_reported_counts.py   checks every published number against the result files
   PREREGISTRATION_*.md    frozen analysis plans, each with its SHA-256 file
   LOCAL_PROTOCOL.md, LOCAL_FILES.sha256, SUBMISSION_DECISION_RULE.md, CLARIFICATION_2026-11-26.md
@@ -72,22 +75,22 @@ Run from `analysis/`, in this order. Times were measured on two CPU cores.
 
 | Analysis | Command | Output in `results/` | Paper | Time |
 |---|---|---|---|---|
-| Benchmark: selection check | `python run_benchmark.py screen` | `stageB_candidate/` (compared with the frozen Stage B plan) | Section 5.2, Table 5 | 1.3 min |
+| Benchmark: selection check | `python run_benchmark.py screen` | `stageB_candidate/` (compared with the frozen Stage B plan) | Section 6.1.1, Table 6 | 1.3 min |
 | Benchmark: primary and secondary intervals | `python run_benchmark.py confirm` | `v2b_confirmation.csv`, `v2b_confirmation_info.json` | Table 7, Table S1 | 0.7 min |
-| One line per purchase order (Stage C) | `python run_stageC.py` | `stageC.csv`, `stageC_info.json` | Section 6.3, Table S2 | 0.4 min |
-| Exploratory benchmark checks | `python run_exploratory.py` | `exploratory.json` | Section 6.3 | 1.1 min |
-| Line-weighted Hoeffding check | `python run_line_weighted_check.py` | `line_weighted_hoeffding.json` | Section 6.3, Section S2 | 0.3 min |
-| Tie orders, counts, history-only bound, PTC overlap | `python run_posthoc_review.py` | `posthoc_review.json`, `primary_counts.csv` | Sections 6.2-6.3, Table S3 | 2.3 min |
-| Simulation | `python run_sim_final.py` | `sim_final_runs.csv`, `sim_final_summary.csv`, `sim_final_logs.csv` | Section 6.1, Table 6 | 1.2 min |
-| History-only bound in the simulation | `python run_sim_history_only.py` | `sim_history_only_*.csv` | Table 6, Table 11 | 0.9 min |
-| Naive Wald intervals (simulation) | `python run_compare_naive_wald.py` | `exploratory_naive_wald_comparison_*.csv` | Section 6.1.1, Fig. 4 | 1.6 min |
-| Thresholded point estimates (simulation) | `python run_compare_point_estimates.py` | `exploratory_point_estimate_comparison_*.csv` | Section 6.1.1, Fig. 4 | 1.3 min |
-| Hoeffding bounds instead of Eq. (3) (simulation) | `python run_compare_hoeffding.py` | `exploratory_hoeffding_comparison.csv` | Section 6.1.1, Section S4.3 | 3 s |
+| One line per purchase order (Stage C) | `python run_stageC.py` | `stageC.csv`, `stageC_info.json` | Section 6.3.1, Table S2 | 0.4 min |
+| Exploratory benchmark checks | `python run_exploratory.py` | `exploratory.json` | Section 6.3.1 | 1.1 min |
+| Line-weighted Hoeffding check | `python run_line_weighted_check.py` | `line_weighted_hoeffding.json` | Section 6.3.1, Section S2 | 0.3 min |
+| Tie orders, counts, history-only bound, PTC overlap | `python run_posthoc_review.py` | `posthoc_review.json`, `primary_counts.csv` | Sections 6.1.2 and 6.3.1, Table S3 | 2.3 min |
+| Simulation | `python run_sim_final.py` | `sim_final_runs.csv`, `sim_final_summary.csv`, `sim_final_logs.csv` | Section 5.2, Table 5 | 1.2 min |
+| History-only bound in the simulation | `python run_sim_history_only.py` | `sim_history_only_*.csv` | Table 5, Table S11 | 0.9 min |
+| Naive Wald intervals (simulation) | `python run_compare_naive_wald.py` | `exploratory_naive_wald_comparison_*.csv` | Section 5.3, Fig. 4 | 1.6 min |
+| Thresholded point estimates (simulation) | `python run_compare_point_estimates.py` | `exploratory_point_estimate_comparison_*.csv` | Section 5.3, Fig. 4 | 1.3 min |
+| Hoeffding bounds instead of Eq. (3) (simulation) | `python run_compare_hoeffding.py` | `exploratory_hoeffding_comparison.csv` | Section 5.3, Section S4.3 | 3 s |
 | Simulation results by setting | `python run_simulation_summary.py` | `simulation_summary_by_setting.csv` | Table S7 | 2 s |
-| Held-out validation | `python -X utf8 run_local_validation.py` | `local_validation/` | Section 6.4, Tables 8-9 | 1.1 min |
-| All candidate steps of the held-out logs | `python -X utf8 run_all_steps_heldout.py` | `exploratory_all_steps_heldout_per_order.csv`, `..._per_step.csv` | Section 6.5, Table 11, Fig. 5, Tables S6 and S10 | 1.1 min |
-| BPI 2018 with cases as units | `python -X utf8 run_case_level_sensitivity.py` | `exploratory_case_level_sensitivity.csv` | Section 6.4 | 0.5 min |
-| Where the BPI 2018 gain comes from | `python -X utf8 run_revoke_example.py` | `exploratory_revoke_example.csv`, `exploratory_revoke_example.json` | Section 6.4, Table 10 | not timed |
+| Held-out validation | `python -X utf8 run_local_validation.py` | `local_validation/` | Section 6.2, Tables 8-9 | 1.1 min |
+| All candidate steps of the held-out logs | `python -X utf8 run_all_steps_heldout.py` | `exploratory_all_steps_heldout_per_order.csv`, `..._per_step.csv` | Section 6.3.3, Fig. 5, Tables S6, S10 and S11 | 1.1 min |
+| BPI 2018 with cases as units | `python -X utf8 run_case_level_sensitivity.py` | `exploratory_case_level_sensitivity.csv` | Section 6.2.2 | 0.5 min |
+| Where the BPI 2018 loss comes from | `python -X utf8 run_revoke_example.py` | `exploratory_revoke_example.csv`, `exploratory_revoke_example.json` | Section 6.3.2, Table 10 | not timed |
 | Figures 3, 4, 5 and S1 | `python make_figures.py` | `figures/Fig3.pdf`, `Fig4.pdf`, `Fig5.pdf`, `FigS1.pdf` | Figs. 3-5, Fig. S1 | 10 s |
 | Check of all published numbers | `python verify_reported_counts.py` | printed report (676 checks) | all of the above | 5 s |
 
