@@ -83,12 +83,12 @@ def fig3():
     # multiples of 10, so that every assumed accuracy gives a whole number of correct predictions
     grid = np.unique(10 * np.round(np.logspace(np.log10(100), np.log10(20000), 300) / 10).astype(int))
     fig, axes = plt.subplots(1, 2, figsize=(453.543 / 72, 190 / 72), sharey=True)
-    panels = [(axes[0], "(a) Rule out a gain: upper end $V$, true gain 0", [0.6, 0.7, 0.8, 0.9],
+    panels = [(axes[0], "(a) Simpler history sufficient: upper end $V$", [0.6, 0.7, 0.8, 0.9],
                lambda p, n: 100 * upper_end_equal(p, n), lambda p, n: upper_end_equal(p, n) < MARGIN,
                lambda p: f"{round(100 * p)}{PCT}"),
-              (axes[1], "(b) Support a gain: lower end $L$, gain 10 points", [0.6, 0.7, 0.8],
+              (axes[1], "(b) Relevant loss supported: lower end $L$", [0.6, 0.7, 0.8],
                lambda p, n: 100 * lower_end_gain(p, n), lambda p, n: lower_end_gain(p, n) > MARGIN,
-               lambda p: f"{round(100 * p)} to {round(100 * p) + 10}{PCT}")]
+               lambda p: f"{round(100 * p) + 10} to {round(100 * p)}{PCT}")]
     crossings = {}
     for ax, title, accs, curve, cond, label in panels:
         for p in accs:
@@ -109,7 +109,7 @@ def fig3():
         ax.legend(title="Accuracy", title_fontsize=8, fontsize=8, frameon=False, loc="upper right",
                   handlelength=1.4)
         _clean(ax)
-    axes[0].set_ylabel("Bound on the gain (points)")
+    axes[0].set_ylabel("Bound on the loss (points)")
     axes[0].text(105, 5.6, "margin", fontsize=7.5, color=GREY_TEXT)
     fig.tight_layout(pad=0.3, w_pad=1.2)
     fig.savefig(f"{OUT}/Fig3.pdf")
@@ -210,21 +210,21 @@ def fig5():
                     ha="left", va="center", arrowprops=dict(arrowstyle="-", color=GREY, lw=0.6, shrinkA=2, shrinkB=4))
     lt = "$<$" if USE_PGF else "<"
     le = r"$\leq$"
-    ax.text(f(1.3), f(97), f"Small\nreconstruction\nloss ($H${lt}5):\n{int(small_h.sum())} steps,\n"
-            f"{int((small_h & ro).sum())} ruled out", ha="center", va="top", fontsize=8, linespacing=1.2)
-    ax.text(f(42), f(2.0), f"Reduced rule near the accuracy ceiling\n($U_0${lt}5{le}$H$): {int(ceiling.sum())} steps, "
-            f"{int((ceiling & ro).sum())} ruled out", ha="center", va="center", fontsize=8, linespacing=1.25)
-    ax.text(f(40), f(92), f"Neither: {int(neither.sum())} steps, {int((neither & sg).sum())} gain supported, "
-            f"{int((neither & other).sum())} inconclusive", ha="center", va="center", fontsize=8)
+    ax.text(f(1.3), f(97), f"Few\nreconstruction\nfailures ($H${lt}5):\n{int(small_h.sum())} steps,\n"
+            f"{int((small_h & ro).sum())} sufficient", ha="center", va="top", fontsize=8, linespacing=1.2)
+    ax.text(f(42), f(2.0), f"Reduced rule close to 100{PCT} accuracy\n($U_0${lt}5{le}$H$): {int(ceiling.sum())} steps, "
+            f"{int((ceiling & ro).sum())} sufficient", ha="center", va="center", fontsize=8, linespacing=1.25)
+    ax.text(f(40), f(92), f"Neither: {int(neither.sum())} steps, {int((neither & sg).sum())} relevant loss, "
+            f"{int((neither & other).sum())} not confirmed", ha="center", va="center", fontsize=8)
     ticks = [0, 1, 5, 10, 20, 50, 100]
     ax.set_xticks([f(v) for v in ticks]); ax.set_xticklabels([str(v) for v in ticks])
     ax.set_yticks([f(v) for v in ticks]); ax.set_yticklabels([str(v) for v in ticks])
-    ax.set_xlabel("History-only bound $H$, maximum over three orders (points)")
-    ax.set_ylabel("Ceiling bound $U_0$, maximum over\nthree orders (points)")
+    ax.set_xlabel("History-only bound $H$, maximum over three orderings (points)")
+    ax.set_ylabel("Ceiling bound $U_0$, maximum over\nthree orderings (points)")
     _clean(ax)
-    handles = [Line2D([], [], ls="", marker="o", ms=5, color=BLUE, mec="white", label="Gain ruled out"),
-               Line2D([], [], ls="", marker="^", ms=6, color=ORANGE, mec="white", label="Gain supported"),
-               Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec=GREY, label="Inconclusive (not confirmed)")]
+    handles = [Line2D([], [], ls="", marker="o", ms=5, color=BLUE, mec="white", label="Simpler history sufficient"),
+               Line2D([], [], ls="", marker="^", ms=6, color=ORANGE, mec="white", label="Relevant loss supported"),
+               Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec=GREY, label="No confirmed decision")]
     ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=3, frameon=False,
               handletextpad=0.3, columnspacing=1.2, borderaxespad=0.2, fontsize=8.5)
     fig.tight_layout(pad=0.3)
@@ -251,11 +251,11 @@ def figS1():
     steps = pd.read_csv("results/exploratory_all_steps_heldout_per_step.csv")
     steps = steps[steps.analysed]
     data = [("(a) Simulations (1,120 evaluations)", decisions_by_margin(100 * sim.lower_end, 100 * sim.upper_end, margins)),
-            ("(b) Exploratory analysis (24 steps, all three orders)",
+            ("(b) Exploratory analysis (24 steps, three orderings)",
              decisions_by_margin(steps.min_lower_pts, steps.max_upper_pts, margins))]
     fig, axes = plt.subplots(1, 2, figsize=(453.543 / 72, 180 / 72))
     for ax, (title, d) in zip(axes, data):
-        for k, (name, col) in enumerate([("Gain ruled out", BLUE), ("Gain supported", ORANGE), ("Inconclusive", GREY)]):
+        for k, (name, col) in enumerate([("Simpler history sufficient", BLUE), ("Relevant loss supported", ORANGE), ("Inconclusive", GREY)]):
             ax.step(margins, d[:, k], where="post", color=col, lw=1.3, label=name)
         ax.axvline(5, color=GREY, lw=0.7, ls=(0, (1, 2)))
         ax.set_xlim(1, 10)
@@ -264,7 +264,7 @@ def figS1():
         ax.set_xlabel(r"Margin $\delta$ (points)")
         ax.set_title(title, fontsize=8.5, loc="left", color=INK)
         _clean(ax)
-    axes[0].set_ylabel("Number of decisions")
+    axes[0].set_ylabel("Number of evaluations")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, fontsize=8.5, frameon=False, handlelength=1.6,
                columnspacing=1.6, bbox_to_anchor=(0.5, 1.0))
