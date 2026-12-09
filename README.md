@@ -23,7 +23,8 @@ analysis/                 code, frozen plans and results; run every command from
   run_*.py                analysis entry points
   make_figures.py         data figures of the paper (Figs. 3-5 and Fig. S1)
   figures/src/            TikZ sources of the schematic Figs. 1 and 2 (compile with pdflatex)
-  verify_reported_counts.py   checks every published number against the result files
+  verify_reported_counts.py   checks the main published numbers against the result files
+  posthoc_review/         the four post hoc checks of Online Resource 1, Section S11 (see its README)
   PREREGISTRATION_*.md    frozen analysis plans, each with its SHA-256 file
   LOCAL_PROTOCOL.md, LOCAL_FILES.sha256, SUBMISSION_DECISION_RULE.md, CLARIFICATION_2026-11-26.md
                           protocol records of the held-out validation and of the benchmark
@@ -92,7 +93,8 @@ Run from `analysis/`, in this order. Times were measured on two CPU cores.
 | BPI 2018 with cases as units | `python -X utf8 run_case_level_sensitivity.py` | `exploratory_case_level_sensitivity.csv` | Section 6.2.2 | 0.5 min |
 | Where the BPI 2018 loss comes from | `python -X utf8 run_revoke_example.py` | `exploratory_revoke_example.csv`, `exploratory_revoke_example.json` | Section 6.3.2, Table 10 | not timed |
 | Figures 3, 4, 5 and S1 | `python make_figures.py` | `figures/Fig3.pdf`, `Fig4.pdf`, `Fig5.pdf`, `FigS1.pdf` | Figs. 3-5, Fig. S1 | 10 s |
-| Check of all published numbers | `python verify_reported_counts.py` | printed report (676 checks) | all of the above | 5 s |
+| Check of the main published numbers | `python verify_reported_counts.py` | printed report (676 checks) | all of the above | 5 s |
+| Four post hoc checks | scripts in `posthoc_review/` (see its README) | `posthoc_review/` | Section S11 | not timed |
 
 The benchmark scripts read `../bpi_events` and the held-out scripts read `../stageD_events`
 (`--events-dir` changes the first). Figures 1 and 2 of the paper are schematic diagrams and are not
@@ -107,7 +109,8 @@ drawn from data; their TikZ sources are in `analysis/figures/src/`. `run_compare
   Stage A, B and C plans before they run.
 - `cd results/local_validation && sha256sum -c RESULT_FILES.sha256` checks the 18 archived output
   files of the held-out validation.
-- `python verify_reported_counts.py` recomputes every reported number from the result files.
+- `python verify_reported_counts.py` checks the main reported numbers against the result files. It does
+  not refit the models and does not cover the post hoc checks of Section S11.
 
 **Frozen files.** The following files are listed with their SHA-256 hash in
 `PREREGISTRATION_stageD_v5.md` or `LOCAL_FILES.sha256` and must not be edited, not even their
