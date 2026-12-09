@@ -1,5 +1,10 @@
-% Fig. 2 of the paper: fitting and testing at one step (a); how the accuracy bounds give L, V and U0 (b).
-% Rebuilt in TikZ from the published Fig2.pdf (same coordinates, fonts, colours and line widths).
+% Fig. 2 of the paper: fitting and testing at one step (a); the accuracy bounds at the
+% BPI 2018 step of Section 4.2, in file order (b); the interval for the loss against the margin (c).
+% Panel (a) is unchanged. Panels (b) and (c) use the real counts of Table 9 (file order):
+% n = 1,180, eta = 0.05/15, C_seq = 1,146, C_red = 908, O_seq = 1,180, O_red = 988.
+% Values (%): LB(C_seq) = 95.53, UB(O_seq) = 100, LB(C_red) = 73.46, UB(O_red) = 86.53;
+% fitted accuracies 97.12 and 76.95; accuracy limits 100 and 83.73.
+% L = 9.00 points, V = U0 = 26.54 points (R = 91.78 > V, so U = V).
 % Compile with: pdflatex Fig2.tex  ->  Fig2.pdf
 \documentclass[10pt,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
@@ -20,8 +25,15 @@
   (#1,#2) -- ++(1.195,3.16) -- ++(-1.195,-1.05) -- ++(-1.195,1.05) -- cycle;}
 \newcommand{\uphead}[2]{\filldraw[tgrey, line width=0.6pt, line join=miter]
   (#1,#2) -- ++(1.195,-3.17) -- ++(-1.195,1.05) -- ++(-1.195,-1.05) -- cycle;}
+\newcommand{\righthead}[2]{\filldraw[tgrey, line width=0.6pt, line join=miter]
+  (#1,#2) -- ++(-3.17,1.195) -- ++(1.05,-1.195) -- ++(-1.05,-1.195) -- cycle;}
 \newcommand{\LB}{\mathrm{LB}_\eta}
 \newcommand{\UB}{\mathrm{UB}_\eta}
+
+% Panel (b): accuracy a (in %) is drawn at y = 5a - 232 (bp), so 70% -> 118 and 100% -> 268.
+\newcommand{\ya}[1]{\fpeval{5*(#1)-232}}
+% Panel (c): a loss p (in points) is drawn at x = 262 + 6.5p (bp), so 0 -> 262 and 30 -> 457.
+\newcommand{\xl}[1]{\fpeval{262+6.5*(#1)}}
 
 \begin{document}
 \begin{tikzpicture}[x=1bp, y=1bp,
@@ -29,12 +41,15 @@
     txt/.style={anchor=base west},
     small/.style={anchor=base west, font=\footnotesize},
     note/.style={anchor=base west, font=\footnotesize, text=tgrey},
+    lab/.style={anchor=east, font=\footnotesize},
     plain/.style={draw=tgrey, fill=white, line width=0.6pt, rounded corners=2pt},
     stepbox/.style={draw=boxblue, fill=boxfill, line width=0.6pt, rounded corners=2pt},
-    flow/.style={tgrey, line width=0.6pt}]
+    flow/.style={tgrey, line width=0.6pt},
+    guide/.style={tgrey, line width=0.4pt, dash pattern=on 3pt off 2pt},
+    bracket/.style={black, line width=0.8pt}]
 \useasboundingbox (0,-21.90) rectangle (468.077,288.407);
 
-% ------------------------------------------------------------------ (a)
+% ------------------------------------------------------------------ (a)  (unchanged)
 \node[txt, font=\small\bfseries] at (6.31,275.37) {(a)};
 
 \draw[plain] (8.73,254.08) rectangle (118.74,269.97);
@@ -66,7 +81,6 @@
 \node[txt] at (40.89,51.18) {interval $[L,U]$ with $U=\min(V,R)$};
 
 \draw[boxblue, fill=white, line width=0.6pt, rounded corners=2pt] (12.98,-18.62) rectangle (208.04,30.18);
-% decision rule, one line per decision; lines centred on the box (x = 110.51)
 \node[anchor=base] at (110.51,19.97)  {Decision at margin $\delta$:};
 \node[anchor=base] at (110.51,9.02)   {simpler history sufficient if $U<\delta$;};
 \node[anchor=base] at (110.51,-1.93)  {relevant loss supported if $L>\delta$;};
@@ -79,47 +93,72 @@
 \draw[flow] (110.51,99.28) -- (110.51,88.22);   \downhead{110.51}{85.96}
 \draw[flow] (110.51,44.66) -- (110.51,33.6);    \downhead{110.51}{31.33}
 
-% ------------------------------------------------------------------ (b)
-\node[txt, font=\small\bfseries] at (244.42,275.37) {(b)};
-\draw[flow] (252.24,23.91) -- (252.24,265.99);  \uphead{252.24}{268.26}
-\node[note, rotate=90] at (245.16,91.44) {optimal accuracy (schematic)};
-\draw[tgrey, line width=0.5pt, dash pattern=on 0.5pt off 1pt] (252.24,262.02) -- (449.25,262.02);
-\node[note] at (258.59,267.09) {accuracy};
-\node[note] at (293.65,267.09) {$=1$};
+% ------------------------------------------------------------------ (b)  BPI 2018, file order
+\node[txt, font=\small\bfseries] at (222,275.37) {(b)};
 
-% sequence: accuracy interval, accuracy limit and fitted rule
-\draw[ciblue, fill=seqfill, line width=0.7pt] (301.0,134.46) rectangle (316.87,217.37);
-\fill[ciblue] (308.94,153.59) circle[radius=2.39];
-\fill[ciblue] (308.94,198.24) circle[radius=2.39];
-\node[small] at (255.61,215.46) {$\UB(O_{\mathrm{seq}})$};
-\node[note] (lref) at (274.41,195.49) {\phantom{oracle}};
-\node[anchor=east, align=right, font=\footnotesize, text=tgrey] at (lref.east |- 0,198.24) {accuracy\\limit};
-\node[note] at (259.35,150.85) {fitted rule};
-\node[small] at (257.06,132.55) {$\LB(C_{\mathrm{seq}})$};
-\node[anchor=base west, font=\footnotesize\bfseries] at (289.34,228.11) {Sequence};
+% axes: accuracy (%) from 70 to 100, category baseline at 70%
+\draw[flow] (262,\ya{70}) -- (262,274.5);  \uphead{262}{276.8}
+\draw[flow] (262,\ya{70}) -- (462,\ya{70});
+\foreach \a in {70,80,90,100} {
+  \draw[flow] (259,\ya{\a}) -- (262,\ya{\a});
+  \node[anchor=east, font=\footnotesize, text=tgrey] at (257,\ya{\a}) {\a};
+}
+\node[rotate=90, font=\footnotesize, text=tgrey] at (236,193) {accuracy (\%)};
+\draw[tgrey, line width=0.5pt, dash pattern=on 0.5pt off 1pt] (262,\ya{100}) -- (462,\ya{100});
 
-% set + length: accuracy interval, accuracy limit and fitted rule
-\draw[ciorange, fill=redfill, line width=0.7pt] (360.53,45.17) rectangle (376.4,115.33);
-\fill[ciorange] (368.46,64.3) circle[radius=2.39];
-\fill[ciorange] (368.46,96.19) circle[radius=2.39];
-\node[small] at (381.33,113.42) {$\UB(O_{\mathrm{red}})$};
-\node[anchor=west, align=left, font=\footnotesize, text=tgrey] at (381.33,96.19) {accuracy\\limit};
-\node[note] at (381.33,64.75) {fitted rule};
-\node[small] at (381.33,43.26) {$\LB(C_{\mathrm{red}})$};
-\node[anchor=base west, font=\footnotesize\bfseries] at (341.2,31.25) {Set + length};
+% legend
+\fill[black!70] (300,280.2) circle[radius=2.39bp];
+\node[small, text=black!70] at (305,277.6) {fitted rule};
+\draw[black!70, fill=white, line width=0.7pt] (362,280.2) circle[radius=2.2bp];
+\node[small, text=black!70] at (367,277.6) {accuracy limit};
 
-% L, V and U0
-\draw[tgrey, line width=0.4pt, dash pattern=on 3pt off 2pt]
-  (360.53,115.33) -- (338.7,115.33)  (316.87,134.46) -- (338.7,134.46)
-  (316.87,217.37) -- (430.83,217.37) (422.32,45.17) -- (430.83,45.17);
-\draw[black, line width=0.8pt] (338.7,115.33) -- (338.7,134.46)
-  (335.86,115.33) -- (341.53,115.33) (335.86,134.46) -- (341.53,134.46);
-\node[txt] at (335.56,138.55) {$L$};
-\draw[black, line width=0.8pt] (430.83,45.17) -- (430.83,217.37)
-  (427.99,45.17) -- (433.66,45.17) (427.99,217.37) -- (433.66,217.37);
-\node[txt] at (436.61,131.4) {$V$};
-\draw[tgrey, line width=0.5pt] (446.42,45.17) -- (446.42,262.02)
-  (444.15,45.17) -- (448.69,45.17) (444.15,262.02) -- (448.69,262.02);
-\node[txt, text=tgrey] at (451.35,225.44) {$U_0$};
+% sequence: bounds LB(C_seq) = 95.53, UB(O_seq) = 100; fitted 97.12; limit 100
+\draw[ciblue, fill=seqfill, line width=0.7pt] (342,\ya{95.531}) rectangle (358,\ya{100});
+\fill[ciblue] (350,\ya{97.119}) circle[radius=2.39bp];
+\draw[ciblue, fill=white, line width=0.7pt] (350,\ya{100}) circle[radius=2.2bp];
+\node[lab, fill=white, inner sep=1pt] at (337,\ya{100}) {$\UB(O_{\mathrm{seq}})=100\%$};
+\node[lab] at (337,\ya{95.531}) {$\LB(C_{\mathrm{seq}})=95.5\%$};
+\node[anchor=north, font=\footnotesize\bfseries] at (350,113) {Sequence};
+
+% set + length: bounds LB(C_red) = 73.46, UB(O_red) = 86.53; fitted 76.95; limit 83.73
+\draw[ciorange, fill=redfill, line width=0.7pt] (402,\ya{73.464}) rectangle (418,\ya{86.531});
+\fill[ciorange] (410,\ya{76.949}) circle[radius=2.39bp];
+\draw[ciorange, fill=white, line width=0.7pt] (410,\ya{83.729}) circle[radius=2.2bp];
+\node[lab] at (397,\ya{86.531}) {$\UB(O_{\mathrm{red}})=86.5\%$};
+\node[lab] at (397,\ya{73.464}) {$\LB(C_{\mathrm{red}})=73.5\%$};
+\node[anchor=north, font=\footnotesize\bfseries] at (410,113) {Set + length};
+
+% L = 95.53 - 86.53 = 9.0 points
+\draw[guide] (358,\ya{95.531}) -- (437,\ya{95.531})  (418,\ya{86.531}) -- (437,\ya{86.531});
+\draw[bracket] (434,\ya{86.531}) -- (434,\ya{95.531})
+  (431.2,\ya{86.531}) -- (436.8,\ya{86.531}) (431.2,\ya{95.531}) -- (436.8,\ya{95.531});
+\node[lab] at (429,\ya{91.03}) {$L=9.0$};
+
+% V = U0 = 100 - 73.46 = 26.5 points (the sequence accuracy limit is 100%)
+\draw[guide] (418,\ya{73.464}) -- (459,\ya{73.464});
+\draw[bracket] (456,\ya{73.464}) -- (456,\ya{100})
+  (453.2,\ya{73.464}) -- (458.8,\ya{73.464}) (453.2,\ya{100}) -- (458.8,\ya{100});
+\node[anchor=base east, font=\small] at (451,\ya{79.5}) {$V=U_0$};
+\node[anchor=base east, font=\small] at (451,\ya{77.2}) {$=26.5$};
+
+% ------------------------------------------------------------------ (c)  interval for the loss
+\node[txt, font=\small\bfseries] at (222,84) {(c)};
+\draw[flow] (\xl{0},34) -- (\xl{30}+2,34);  \righthead{\xl{30}+4.3}{34}
+\foreach \p in {0,10,20,30} {
+  \draw[flow] (\xl{\p},31) -- (\xl{\p},34);
+  \node[anchor=north, font=\footnotesize, text=tgrey] at (\xl{\p},28.5) {\p};
+}
+\node[anchor=north, font=\footnotesize, text=tgrey] at (\xl{15},17) {accuracy loss (percentage points)};
+
+% margin delta = 5
+\draw[black, line width=0.6pt, dash pattern=on 2.5pt off 1.5pt] (\xl{5},34) -- (\xl{5},74);
+\node[anchor=south, font=\footnotesize] at (\xl{5},76) {$\delta=5$};
+
+% interval [L, U] = [9.0, 26.5]
+\draw[boxblue, line width=2.2pt] (\xl{9.0001},55) -- (\xl{26.536},55);
+\draw[boxblue, line width=0.8pt] (\xl{9.0001},50) -- (\xl{9.0001},60) (\xl{26.536},50) -- (\xl{26.536},60);
+\node[anchor=south, font=\footnotesize] at (\xl{9.0001},62.5) {$L=9.0$};
+\node[anchor=south, font=\footnotesize] at (\xl{26.536},62.5) {$U=26.5$};
+\node[anchor=base, font=\footnotesize] at (\xl{17.77},40.5) {$L>\delta$: relevant loss supported};
 \end{tikzpicture}
 \end{document}

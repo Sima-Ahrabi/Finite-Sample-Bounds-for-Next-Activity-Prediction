@@ -1,5 +1,7 @@
 % Fig. 1 of the paper: encodings, states and accuracy limits (a); decisions at the margin (b).
 % Rebuilt in TikZ from the published Fig1.pdf (same coordinates, fonts, colours and line widths).
+% Dec 2026: notes say that the order of earlier events is removed (the current label is kept);
+% the axis of (b) uses the paper's term "accuracy loss".
 % Compile with: pdflatex Fig1.tex  ->  Fig1.pdf
 \documentclass[10pt,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
@@ -25,15 +27,16 @@
 \useasboundingbox (0,0) rectangle (435.569,259.197);
 
 % ------------------------------------------------------------------ (a)
-\node[txt, font=\small\bfseries] at (14.52,246.16) {(a)};
-\node[txt, font=\small\bfseries] at (6.31,234.8) {History $\rightarrow$ next label};
-\node[note] at (20.51,222.13) {three test histories};
+\node[txt, font=\small\bfseries] at (14.52,250.16) {(a)};
+\node[txt, font=\small\bfseries] at (6.31,238.8) {History $\rightarrow$ next label};
+\node[note] at (20.51,224.0) {three test histories};
 \node[txt] at (26.8,202.23)  {$\langle a,b,a,c\rangle\rightarrow d$};
 \node[txt] at (27.05,180.97) {$\langle b,a,a,c\rangle\rightarrow e$};
 \node[txt] at (27.27,159.71) {$\langle a,b,b,c\rangle\rightarrow d$};
 
-\node[txt, font=\small\bfseries] at (139.93,234.8) {Sequence};
-\node[note] at (118.72,222.91) {keeps order and counts};
+\node[txt, font=\small\bfseries] at (139.93,238.8) {Sequence};
+\node[note, anchor=base] at (161.24,228.5) {keeps order};
+\node[note, anchor=base] at (161.24,219.5) {and counts};
 \draw[state] (122.26,196.53) rectangle (200.21,212.41);
 \draw[state] (122.26,175.27) rectangle (200.21,191.14);
 \draw[state] (122.26,154.01) rectangle (200.21,169.88);
@@ -41,15 +44,17 @@
 \node[txt] at (142.66,180.97) {$\langle b,a,a,c\rangle$};
 \node[txt] at (143.12,159.71) {$\langle a,b,b,c\rangle$};
 
-\node[txt, font=\small\bfseries] at (219.06,234.57) {Multiset + current};
-\node[note] at (237.49,222.13) {removes order};
+\node[txt, font=\small\bfseries] at (219.06,238.57) {Multiset + current};
+\node[note, anchor=base] at (263.29,228.5) {removes};
+\node[note, anchor=base] at (263.29,219.5) {earlier order};
 \draw[state] (224.31,175.27) rectangle (302.26,212.41);
 \draw[state] (224.31,154.01) rectangle (302.26,169.88);
 \node[txt] at (239.73,191.13) {$([a^2,b,c],\,c)$};
 \node[txt] at (239.73,159.24) {$([a,b^2,c],\,c)$};
 
-\node[txt, font=\small\bfseries] at (335.7,234.8) {Set + length};
-\node[note] at (317.99,222.13) {removes order and counts};
+\node[txt, font=\small\bfseries] at (335.7,238.8) {Set + length};
+\node[note, anchor=base] at (365.34,228.5) {removes earlier};
+\node[note, anchor=base] at (365.34,219.5) {order and counts};
 \draw[state] (326.36,154.01) rectangle (404.31,212.41);
 \node[txt] at (336.7,180.97) {$(\{a,b,c\},\,c,\,4)$};
 
@@ -71,7 +76,7 @@
 \node[note] at (287.39,20.06) {10};
 \node[note] at (375.27,20.06) {15};
 \node[note] (axref) at (125.97,8.3) {\phantom{Gain in optimal accuracy (percentage points; schematic intervals)}};
-\node[anchor=base, font=\footnotesize, text=tgrey] at (axref.base) {Loss in optimal accuracy (percentage points; schematic intervals)};
+\node[anchor=base, font=\footnotesize, text=tgrey] at (axref.base) {Accuracy loss (percentage points; schematic intervals)};
 
 \draw[dashgrey, line width=0.6pt, dash pattern=on 3pt off 3pt] (203.76,30.13) -- (203.76,103.84);
 \node[txt, font=\footnotesize] at (208.69,100.4) {margin $\delta=5$};
